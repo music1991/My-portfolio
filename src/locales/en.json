@@ -7,7 +7,8 @@
     "contact": "Contact",
     "portfolio": "Portfolio",
     "backToTop": "Back to top",
-    "year": "Year"
+    "year": "Year",
+    "app": "Application"
   },
   "aboutMe": {
     "text": "About Me",
@@ -60,6 +61,21 @@
             "Collaborated with the team to develop solutions for the Security and Compliance department, automating processes and reducing review and approval times by 40%.",
             "Leveraged AI to automate repetitive coding tasks, cutting development time by half and increasing efficiency and product quality.",
             "Promoted a collaborative and empathetic work environment, encouraging open communication, cooperation, and continuous improvement within the team."
+          ],
+          "tecnologies": [
+            "React Native",
+            "React JS",
+            "C#",
+            "Node",
+            "SQL Server",
+            "RESTful WebServices",
+            "Git",
+            "Figma",
+            "NPM",
+            "Yarn",
+            "Bitbucket",
+            "Jira",
+            "Scrum"
           ]
         },
         {
@@ -71,6 +87,19 @@
             "Developed a platform using Google Maps API to monitor routes and deliveries in real time, improving timing and optimization of shipments and tracking.",
             "Implemented a staff attendance control system that automated the calculation of schedules, attendance, and absences, improving administrative management by over 60%.",
             "Applied the SCRUM methodology throughout the software development lifecycle, ensuring proper planning, control, and continuous improvement in projects."
+          ],
+          "tecnologies": [
+            "PHP",
+            "HTML",
+            "SQL",
+            "Python",
+            "JavaScript",
+            "AJAX",
+            "Desing UX UI",
+            "CSS",
+            "JQuery",
+            "Microsoft Excel",
+            "Microsoft Access"
           ]
         },
         {
@@ -81,6 +110,41 @@
             "Provided technical support for Internet, TV, and telephony services.",
             "Developed assertive communication, empathy, and effective problem-solving skills under pressure.",
             "Achieved high levels of customer satisfaction and consistently met performance metrics."
+          ],
+          "tecnologies": [
+            "Tools from the company"
+          ]
+        },
+        {
+          "role": "Developer / Administrative",
+          "company": "Instituto de Informaciones Comerciales - Federación Económica de Tucumán (Internship)",
+          "period": "Nov 2015 - Mar 2017",
+          "details": [
+            "Development of some modules of the Institute's Web Page, for the administrator and for the client",
+            "Development of scripts for data cleansing, debugging and segmentation.",
+            "Data loading, debugging and administration.",
+            "Communication, contact and publicity with Companies/Customers",
+            "General office tasks"
+          ],
+          "tecnologies": [
+            "Genexus",
+            "Python",
+            "Java",
+            "Microsoft Excel",
+            "Microsoft Access"
+          ]
+        },
+        {
+          "role": "Administrative",
+          "company": "UTN – Facultad Regional Tucumán (Internship)",
+          "period": "Apr 2011 - Dec 2013",
+          "details": [
+            "Organization and management of the library, ensuring accurate cataloging and classification of materials.",
+            "Implementation and control of the inventory to optimize resource location and lending processes.",
+            "Management of physical and digital files, ensuring proper classification and regular updating.",
+            "Data entry and updates in internal systems, ensuring accuracy and accessibility of information.",
+            "Customer service by providing guidance, clear answers, and quick solutions to user inquiries.",
+            "Maintaining a professional and friendly service environment to ensure a positive user experience."
           ]
         }
       ]
@@ -139,15 +203,25 @@
         "shortDescription": "Platform for team and user performance management and analysis",
         "details": "A modern platform for managing, analyzing, and enhancing team and user performance with interactive dashboards and real-time metrics."
       },
+      "speak": {
+        "title": "Listen & Speak",
+        "shortDescription": "Interactive pronunciation coach for language learners of all ages",
+        "details": "Interactive web platform that allows users to listen to alphabet letter pronunciations, example words for each letter, and custom texts. Includes preloaded common words and a feature for users to input any text and hear its correct pronunciation in real-time in English or Spanish."
+      },
       "complianceAutomation": {
         "title": "Compliance Automation Engine",
         "shortDescription": "Centralized automation platform for security and compliance",
         "details": "I participated in developing a centralized platform for the Security and Compliance department. The solution automated critical manual workflows, including policy exception reviews, access certification campaigns, and audit evidence collection. By digitizing and streamlining these processes, we slashed average review and approval cycle times by 40%, significantly reducing operational risk and ensuring a more agile and demonstrable compliance posture."
       },
-      "productModernization": {
-        "title": "Products Modernization",
+      "productModernizationweb": {
+        "title": "UI/UX Refresh & Technical Upgrade \nWeb Wallet",
         "shortDescription": "Launching a New Design and Core Functionalities",
-        "details": "Contributed to the full redesign of the company’s web and mobile wallet, modernizing legacy code and applying best practices in React Native and React JS. These improvements and technical debt refactors significantly enhanced user experience, making the applications faster, smoother, more stable, and visually engaging, with fewer errors and a clearer, more intuitive navigation."
+        "details": "Contributed to the complete redesign of the company’s web wallet, modernizing legacy code and applying best practices in React JS. These improvements and technical-debt refactors significantly enhanced the user experience, resulting in a faster, more stable, visually appealing platform with fewer errors and a clearer, more intuitive navigation flow."
+      },
+      "productModernizationapp": {
+        "title": "Update Codebase & Feature Additions \nApp Wallet",
+        "shortDescription": "Launching a New Design and Core Functionalities",
+        "details": "Contributed to the modernization of a mobile app by improving performance, stabilizing core flows, and enhancing UI/UX. Collaborated on integrating 10+ REST APIs, building reusable UI components, and refactoring legacy logic with stronger error handling. Played a key role in implementing offline-first features and optimizing state management, which helped reduce crashes and improve rendering performance by ~30%. Through team effort, delivered a smoother, faster, and more reliable user experience across devices."
       },
       "prepaidCard": {
         "title": "Prepaid Cards Module",
@@ -163,6 +237,11 @@
         "title": "QR Tracked",
         "shortDescription": "QR code-based package tracking and management system",
         "details": "Designed and implemented the 'ScanFlow' system, a comprehensive package management platform utilizing QR code technology. The solution featured the generation of unique QR code labels for each shipment and their scanning at every checkpoints (receiving, in-transit, delivery). This end-to-end automation of the package lifecycle completely eliminated manual data entry errors and slashed management and tracking query times by 70%, revolutionizing the logistics operation."
+      },
+      "automated": {
+        "title": "Automated Time Management",
+        "shortDescription": "Comprehensive automation of biometric attendance and payroll",
+        "details": "Implemented a comprehensive staff attendance and payroll control system that, using biometric data from a fingerprint scanner, fully automates workforce management.\n The system processes the data to evaluate in real-time punctuality, attendance, overtime, productivity bonuses, and absence deductions. As a final output, it automatically generates detailed reports of days worked and the precise calculation of payroll dues, eliminating manual errors and improving administrative efficiency by over 60%."
       }
     }
   },

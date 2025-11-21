@@ -7,7 +7,8 @@
     "contact": "Contacto",
     "portfolio": "Portafolio",
     "backToTop": "Volver arriba",
-    "year": "Año"
+    "year": "Año",
+    "app": "Aplicación"
   },
   "aboutMe": {
     "text": "Sobre Mi",
@@ -60,6 +61,21 @@
             "A través del uso de IA para automatizar código repetitivo, logramos reducir los tiempos de desarrollo a la mitad, aumentando la eficiencia y calidad del producto final.",
             "Promoví entornos colaborativos y empáticos, fomentando la comunicación abierta, la cooperación y la mejora continua dentro del equipo.",
             "Trabajé junto al área de diseño UX, utilizando Figma para implementar mejoras de interfaz y experiencia, y de forma coordinada con los desarrolladores backend, realizando code reviews y revisión de pull requests para mantener la calidad y consistencia del código."
+          ],
+          "tecnologies": [
+            "React Native",
+            "React JS",
+            "C#",
+            "Node",
+            "SQL Server",
+            "RESTful WebServices",
+            "Git",
+            "Figma",
+            "NPM",
+            "Yarn",
+            "Bitbucket",
+            "Jira",
+            "Scrum"
           ]
         },
         {
@@ -71,6 +87,19 @@
             "Desarrollé una plataforma con Google Maps API para monitorear rutas y recorridos en tiempo real, mejorando los tiempos y optimizando los procesos de envío y seguimiento.",
             "Implementé un sistema de control de asistencia del personal del correo, que automatizó el cálculo de horarios, presentismo y ausencias, optimizando la gestión administrativa en más de un 60%.",
             "Se aplicó la metodología SCRUM durante el ciclo de vida del desarrollo de software, asegurando planificación, control y mejora continua en los proyectos."
+          ],
+          "tecnologies": [
+            "PHP",
+            "HTML",
+            "SQL",
+            "Python",
+            "JavaScript",
+            "AJAX",
+            "Desing UX UI",
+            "CSS",
+            "JQuery",
+            "Microsoft Excel",
+            "Microsoft Access"
           ]
         },
         {
@@ -81,6 +110,41 @@
             "Brindé soporte técnico en servicios de Internet, TV y telefonía.",
             "Desarrollé habilidades de comunicación asertiva, empatía y resolución efectiva de problemas bajo presión.",
             "Alcancé altos niveles de satisfacción del cliente y cumplimiento de métricas de eficiencia."
+          ],
+          "tecnologies": [
+            "Tools from the company"
+          ]
+        },
+        {
+          "role": "Administrativo / Programador",
+          "company": "Instituto de Informaciones Comerciales - Federación Económica de Tucumán (Pasantia)",
+          "period": "Nov 2015 - Mar 2017",
+          "details": [
+            "Desarrollo de algunos módulos de la página web del Instituto, tanto para el administrador como para el cliente.",
+            "Desarrollo de scripts para la limpieza, depuración y segmentación de datos.",
+            "Carga, depuración y administración de datos.",
+            "Comunicación, contacto y publicidad con empresas/clientes.",
+            "Tareas administrativas generales."
+          ],
+          "tecnologies": [
+            "Genexus",
+            "Python",
+            "Java",
+            "Microsoft Excel",
+            "Microsoft Access"
+          ]
+        },
+        {
+          "role": "Administrativo",
+          "company": "UTN – Facultad Regional Tucumán (Internship)",
+          "period": "Abr 2011 - Dic 2013",
+          "details": [
+            "Organización y gestión de la biblioteca, asegurando la correcta catalogación y clasificación de materiales.",
+            "Implementación y control del inventario para optimizar la localización y el préstamo de recursos.",
+            "Administración de archivos físicos y digitales, garantizando su correcta clasificación y actualización.",
+            "Carga y actualización de datos en sistemas internos, asegurando precisión y accesibilidad.",
+            "Atención al cliente, brindando orientación, respuestas claras y soluciones rápidas.",
+            "Creación de un ambiente de servicio profesional y amable para ofrecer una experiencia positiva al usuario."
           ]
         }
       ]
@@ -131,7 +195,7 @@
   },
   "projects": {
     "text": "Proyectos",
-    "note": "SNota: \nLas siguientes imágenes y detalles específicos son representativos y se han recreado para ilustrar la funcionalidad del sistema. \n(Detalles específicos protegidos por '{company}')",
+    "note": "Nota: \nLas siguientes imágenes y detalles específicos son representativos y se han recreado para ilustrar la funcionalidad del sistema. \n(Detalles específicos protegidos por '{company}')",
     "tecnologies": "Tecnologías y Herramientas",
     "items": {
       "teamsImprove": {
@@ -139,15 +203,25 @@
         "shortDescription": "Plataforma de gestión y análisis de rendimiento de equipos",
         "details": "Plataforma moderna para la gestión, análisis y mejora del rendimiento de equipos y usuarios, con dashboards interactivos y métricas en tiempo real."
       },
+      "speak": {
+        "title": "Escucha y Habla",
+        "shortDescription": "Plataforma de entrenamiento de pronunciación en tiempo real",
+        "details": "Plataforma web interactiva que permite escuchar la pronunciación de letras del abecedario, palabras de ejemplo por cada letra, y textos personalizados. Incluye palabras comunes precargadas y función para que los usuarios ingresen cualquier texto y escuchen su pronunciación correcta en tiempo real en Español o Inglés."
+      },
       "complianceAutomation": {
         "title": "Automatización Sistema de Compliance",
         "shortDescription": "Plataforma centralizada de automatización para seguridad y cumplimiento",
         "details": "Participé en el desarrollo de una plataforma centralizada para el departamento de Seguridad y Cumplimiento. La solución automatizó flujos de trabajo manuales críticos, incluyendo revisiones de excepciones de políticas, campañas de certificación de acceso y recolección de evidencias de auditoría. Al digitalizar y optimizar estos procesos, redujimos los tiempos promedio de ciclo de revisión y aprobación en un 40%, disminuyendo significativamente el riesgo operativo y asegurando una postura de cumplimiento más ágil y demostrable."
       },  
-      "productModernization": {
-        "title": "Modernización de Productos",
+      "productModernizationweb": {
+        "title": "Actualización Técnica \nRenovación UI/UX\n Web Billetera",
         "shortDescription": "Lanzamiento de Nuevo Diseño y Funcionalidades Principales",
-        "details": "Contribuí al rediseño completo de la billetera web y móvil de la empresa, modernizando código legacy y aplicando las mejores prácticas en React Native y React JS. Estas mejoras y refactorizaciones de deuda técnica mejoraron significativamente la experiencia del usuario, haciendo que las aplicaciones fueran más rápidas, fluidas, estables y visualmente atractivas, con menos errores y una navegación más clara e intuitiva."
+        "details": "Contribuí a la modernización de una aplicación móvil mejorando el rendimiento, estabilizando los flujos principales y optimizando la interfaz y experiencia de usuario (UI/UX). Colaboré en la integración de más de 10 API REST, el desarrollo de componentes de interfaz reutilizables y la refactorización de lógica heredada con un manejo de errores más robusto. Participé en la implementación de funcionalidades offline-first y en la optimización de la gestión del estado, lo que ayudó a reducir los fallos y a mejorar el rendimiento de renderizado en aproximadamente un 30%. Como resultado del trabajo en equipo, entregamos una experiencia de usuario más fluida, rápida y confiable en todos los dispositivos."
+      },
+      "productModernizationapp": {
+        "title": "Refactorización de Código\n Adición de Modulos y Funcionalidades\n App Billetera",
+        "shortDescription": "Lanzamiento de Nuevo Diseño y Funcionalidades Principales",
+        "details": "Participé en la modernización total de la billetera móvil, renovando su diseño y actualizando la base de código mediante buenas prácticas en React Native. Estas mejoras incrementaron la fluidez, estabilidad y rendimiento general de la aplicación, ofreciendo a los usuarios una experiencia más moderna, atractiva y libre de fricciones."
       },
       "prepaidCard": {
         "title": "Modulo de Tarjeta Prepaga",
@@ -163,6 +237,11 @@
         "title": "Trackeo con Códigos QR",
         "shortDescription": "Sistema de gestión y seguimiento de paquetes con QR",
         "details": "Diseñé e implementé el sistema 'ScanFlow', una plataforma integral de gestión de paquetes que utiliza tecnología de código QR. La solución incluyó la generación de etiquetas con códigos QR únicos para cada envío y su escaneo en cada punto de control (recepción, en tránsito, entrega). Esta automatización de extremo a extremo del ciclo de vida del paquete eliminó por completo los errores de entrada manual de datos y redujo los tiempos de consulta de gestión y seguimiento en un 70%, revolucionando la operación logística."
+      },
+      "automated": {
+        "title": "Control de Asistencia y Nómina Biométrica",
+        "shortDescription": "Automatización integral de asistencia y nómina biométrica",
+        "details": "Implementé un sistema integral de control de asistencia y nómina del personal que, utilizando datos biométricos de un escáner de huellas dactilares, automatiza completamente la gestión de la fuerza laboral. \nEl sistema procesa los datos para evaluar en tiempo real la puntualidad, asistencia, horas extras, bonos de productividad y deducciones por ausencias. Como resultado final, genera automáticamente informes detallados de los días trabajados y el cálculo preciso de los haberes salariales, eliminando errores manuales y mejorando la eficiencia administrativa en más de un 60 %."
       }
     }
   },
