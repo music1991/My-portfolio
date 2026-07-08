@@ -4,7 +4,7 @@ import JarvisHoverFrame from "../components/JarvisPanel";
 import { STACK_LIST, type Skill, type Mode } from "../entities/lib/stack";
 
 const BlinkingCursor: React.FC = () => (
-  <span className="inline-block w-0.5 h-5 bg-cyan-400 ml-0 cursor-blink align-middle" />
+  <span className="inline-block w-0.5 h-5 bg-accent ml-0 cursor-blink align-middle" />
 );
 
 const SectionTitle: React.FC<{
@@ -18,7 +18,7 @@ const SectionTitle: React.FC<{
       isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none",
     ].join(" ")}
   >
-    <span className="text-cyan-300 font-mono text-lg font-bold tracking-wider">
+    <span className="text-accent font-mono text-lg font-bold tracking-wider">
       {children}
       {showCursor && <BlinkingCursor />}
     </span>
@@ -27,7 +27,7 @@ const SectionTitle: React.FC<{
 
 const PulsingLine: React.FC = () => (
   <div
-    className="absolute left-0 right-0 -translate-y-1/2 h-[3px] bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent animate-pulseLine rounded-full shadow-[0_0_15px_rgba(34,211,238,0.3)]"
+    className="absolute left-0 right-0 -translate-y-1/2 h-[3px] bg-gradient-to-r from-transparent via-accent/60 to-transparent animate-pulseLine rounded-full shadow-[0_0_15px_rgb(var(--color-accent)/0.3)]"
     style={{ filter: "blur(0.5px)", top: "40%" }}
   />
 );
@@ -54,13 +54,13 @@ const RoadmapItem: React.FC<{
       {position === "top" && (
         <>
           <div
-            className="min-w-[12rem] sm:min-w-[14rem] max-w-[16rem] text-[11px] sm:text-xs font-medium leading-snug text-gray-600 opacity-0 mb-3 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 whitespace-normal text-center px-2"
+            className="min-w-[12rem] sm:min-w-[14rem] max-w-[16rem] text-[11px] sm:text-xs font-medium leading-snug text-muted-foreground opacity-0 mb-3 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 whitespace-normal text-center px-2"
             style={{ transitionDelay: `${dText}ms` }}
           >
             {children}
           </div>
           <div
-            className="w-px h-0 bg-cyan-400/80 shadow-[0_0_8px_rgba(34,211,238,0.6)] group-hover:h-8 transition-[height] duration-300"
+            className="w-px h-0 bg-accent/80 shadow-[0_0_8px_rgb(var(--color-accent)/0.6)] group-hover:h-8 transition-[height] duration-300"
             style={{ transitionDelay: `${dLine}ms` }}
           />
         </>
@@ -68,11 +68,11 @@ const RoadmapItem: React.FC<{
       {position === "bottom" && (
         <>
           <div
-            className="w-px h-0 bg-cyan-400/80 shadow-[0_0_8px_rgba(34,211,238,0.6)] group-hover:h-8 transition-[height] duration-300"
+            className="w-px h-0 bg-accent/80 shadow-[0_0_8px_rgb(var(--color-accent)/0.6)] group-hover:h-8 transition-[height] duration-300"
             style={{ transitionDelay: `${dLine}ms` }}
           />
           <div
-            className="mt-2 min-w-[12rem] sm:min-w-[14rem] max-w-[16rem] text-[11px] sm:text-xs font-medium leading-snug text-gray-600 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 whitespace-normal text-center px-2"
+            className="mt-2 min-w-[12rem] sm:min-w-[14rem] max-w-[16rem] text-[11px] sm:text-xs font-medium leading-snug text-muted-foreground opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 whitespace-normal text-center px-2"
             style={{ transitionDelay: `${dText}ms` }}
           >
             {children}
@@ -88,7 +88,7 @@ const RoadmapItem: React.FC<{
 
       {/* Ícono */}
       <div
-        className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-xl grid place-items-center bg-white/60 border border-black/5 shadow-sm transition-transform duration-300 group-hover:scale-105"
+        className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-xl grid place-items-center bg-card/70 border border-border shadow-sm transition-transform duration-300 group-hover:scale-105"
         title={item.name}
       >
         <img
@@ -99,7 +99,7 @@ const RoadmapItem: React.FC<{
       </div>
 
       <div
-        className="mt-4 text-[11px] sm:text-xs font-medium text-gray-500 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 whitespace-nowrap"
+        className="mt-4 text-[11px] sm:text-xs font-medium text-muted-foreground opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 whitespace-nowrap"
         style={{ transitionDelay: `${dText}ms` }}
       >
         {item.name}
@@ -112,14 +112,14 @@ const RoadmapItem: React.FC<{
 
 const SkillMini: React.FC<{ item: Skill }> = ({ item }) => (
   <div className="flex flex-col items-center gap-2">
-    <div className="w-12 h-12 rounded-xl grid place-items-center bg-white/70 border border-black/5 shadow-sm">
+    <div className="w-12 h-12 rounded-xl grid place-items-center bg-card/70 border border-border shadow-sm">
       <img
         src={`/images/tech-icons/${item.id}.png`}
         className="w-8 h-8 object-contain"
         onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
       />
     </div>
-    <span className="text-[11px] sm:text-xs text-gray-600 text-center whitespace-normal leading-snug">
+    <span className="text-[11px] sm:text-xs text-muted-foreground text-center whitespace-normal leading-snug">
       {item.name}
     </span>
   </div>
@@ -154,13 +154,13 @@ export const SkillsSection: React.FC = () => {
 
   return (
     <section className="max-w-6xl mx-auto mt-20 md:mt-40">
-      <h2 className="text-3xl font-bold text-center bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-8 md:mb-10">
+      <h2 className="text-3xl font-bold text-center bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-8 md:mb-10">
         {t?.("skills.title") ?? "Technical Skills"}
       </h2>
 
       <div className="md:hidden px-4 space-y-8">
         <div>
-          <h3 className="text-sm font-semibold text-cyan-600 uppercase tracking-wider mb-3">
+          <h3 className="text-sm font-semibold text-accent uppercase tracking-wider mb-3">
             {frontendLabel}
           </h3>
           <div className="grid grid-cols-4 gap-4">
@@ -170,7 +170,7 @@ export const SkillsSection: React.FC = () => {
           </div>
         </div>
         <div>
-          <h3 className="text-sm font-semibold text-cyan-600 uppercase tracking-wider mb-3">
+          <h3 className="text-sm font-semibold text-accent uppercase tracking-wider mb-3">
             {backendLabel}
           </h3>
           <div className="grid grid-cols-4 gap-4">
@@ -180,7 +180,7 @@ export const SkillsSection: React.FC = () => {
           </div>
         </div>
         <div>
-          <h3 className="text-sm font-semibold text-cyan-600 uppercase tracking-wider mb-3">
+          <h3 className="text-sm font-semibold text-accent uppercase tracking-wider mb-3">
             {databaseLabel}
           </h3>
           <div className="grid grid-cols-4 gap-4">
@@ -262,8 +262,8 @@ export const SkillsSection: React.FC = () => {
         .cursor-blink { animation: blink 1s step-end infinite; }
 
         @keyframes pulseLine {
-          0%, 100% { opacity: 0.4; box-shadow: 0 0 0 rgba(34,211,238,0.0); }
-          50% { opacity: 1; box-shadow: 0 0 25px rgba(34,211,238,0.6); }
+          0%, 100% { opacity: 0.4; box-shadow: 0 0 0 rgb(var(--color-accent) / 0); }
+          50% { opacity: 1; box-shadow: 0 0 25px rgb(var(--color-accent) / 0.6); }
         }
         .animate-pulseLine { animation: pulseLine 2s ease-in-out infinite; }
       `}</style>
