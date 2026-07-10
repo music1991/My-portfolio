@@ -9,7 +9,8 @@
     "backToTop": "Volver arriba",
     "year": "Año",
     "app": "Aplicación",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "footer": "Pensado, Diseñado y Construido por Analista Soraire Sebastian"
   },
   "carousel": {
     "previous": "Anterior",
@@ -23,6 +24,17 @@
     "detail": "Integro buenas prácticas con objetivos de negocio. \nDesde mi expertise en la construcción de Software eficiente y escalable, creo soluciones que resuelven problemáticas específicas.",
     "speak": "Mi propósito es crear un impacto tangible, aportando valor mediante soluciones tecnológicas: automatizando procesos operativos, optimizando costos y mejorando la toma de decisiones.",
     "more": "Más"
+  },
+  "hero": {
+    "kicker": "Portfolio — 2026",
+    "available": "Disponible para nuevos proyectos",
+    "name": "Sebastián Soraire",
+    "role": "Analista de Sistemas, especializado en JavaScript \n(React, React Native y Node).",
+    "tagline": "Integro buenas prácticas con objetivos de negocio. Desde mi expertise en la construcción de Software eficiente y escalable, creo soluciones que resuelven problemáticas específicas.",
+    "quote": "Mi propósito es crear un impacto tangible, aportando valor mediante soluciones tecnológicas: automatizando procesos operativos, optimizando costos y mejorando la toma de decisiones.",
+    "ctaProjects": "Ver proyectos",
+    "ctaContact": "Hablemos",
+    "scroll": "Desplazate"
   },
   "profile": {
      "motivations": {
@@ -201,6 +213,8 @@
   },
   "projects": {
     "text": "Proyectos",
+    "kicker": "Proyectos",
+    "heading": "Una selección de productos que diseñé y construí de punta a punta.",
     "note": "Nota: \nLas siguientes imágenes y detalles específicos son representativos y se han recreado para ilustrar la funcionalidad del sistema. \n(Detalles específicos protegidos por '{company}')",
     "tecnologies": "Tecnologías y Herramientas",
     "items": {
@@ -268,6 +282,7 @@
   },
   "skills": {
     "title": "Habilidades Técnicas",
+    "dragHint": "arrastrá un anillo para girarlo",
     "frontend": "Frontend",
     "backend": "Backend",
     "database": "Database & Tools",
@@ -299,6 +314,7 @@
     "emailBody": "Hola Sebastián,\n\n[Tu Cargo, si lo consideras relevante]\n[Tu LinkedIn o Sitio Web]\n[Tu Teléfono de contacto (Opcional)]"
   },
   "contact": {
+    "kicker": "contacto",
     "hero": {
       "title": "Construyamos algo asombroso juntos",
       "subtitle": "Si tenés una idea, un MVP en marcha o un producto que necesita una mejora, puedo ayudarte a diseñar y construir experiencias con React y React Native: enfocadas en performance, UX y resultados de negocio.",
@@ -364,7 +380,7 @@
         }
       },
       "actions": {
-        "send": "Enviar",
+        "send": "Enviar mensaje",
         "sending": "Enviando…"
       },
       "feedback": {
