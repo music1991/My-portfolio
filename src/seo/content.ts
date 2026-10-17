@@ -12,7 +12,7 @@ import type { Language } from './site'
  */
 
 export const LINKS = {
-  linkedin: 'https://www.linkedin.com/in/sebastian-soraire-developer/',
+  linkedin: 'https://www.linkedin.com/in/ingeniero-soraire/',
   github: 'https://github.com/music1991',
   whatsapp: 'https://wa.me/5493815606434',
   cv: '/cv/Soraire_Sebastian_CV.pdf',
@@ -149,7 +149,6 @@ const about = (lang: Language, d: Dict) => {
 const contact = (lang: Language, d: Dict) => [
   `<h1>${escape(d.contact.hero.title)}</h1>`,
   `<p>${escape(d.contact.hero.subtitle)}</p>`,
-  list(Object.values(d.contact.hero.tags).map(escape)),
   linksSection(UI[lang]),
 ]
 
