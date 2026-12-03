@@ -31,7 +31,8 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   const { lang: language, path } = parsePath(location.pathname);
 
   const setLanguage = (lang: Language) => {
-    if (lang !== language) navigate(localizePath(path, lang) + location.hash);
+    // Keep the query (?nota=<id>) and the hash: only the language changes.
+    if (lang !== language) navigate(localizePath(path, lang) + location.search + location.hash);
   };
 
   const getDict = () => (language === 'en' ? en : es);
