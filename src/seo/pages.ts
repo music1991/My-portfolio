@@ -49,12 +49,12 @@ const STATIC_PAGES: Record<string, Record<Language, PageCopy>> = {
   },
   '/blog': {
     es: {
-      title: 'Un ingeniero en tiempos de IA (Blog) | Sebastián Soraire',
+      title: 'Diario de un ingeniero en tiempos de IA | Sebastián Soraire',
       description:
         'Notas sobre cómo construir software en tiempos de IA: TDD, agentes, arquitectura y la práctica diaria de llevar productos a producción.',
     },
     en: {
-      title: 'An Engineer in the Age of AI (Blog) | Sebastián Soraire',
+      title: "An Engineer's Journal in the Age of AI | Sebastián Soraire",
       description:
         'Notes on building software in the age of AI: TDD, agents, architecture and the everyday practice of shipping products to production.',
     },

@@ -67,3 +67,21 @@ describe('blog post reader', () => {
     expect(screen.queryByRole('tab', { name: TITLE_ES })).not.toBeInTheDocument()
   })
 })
+
+describe('blog header', () => {
+  it('titles the list of notes "Diario de un ingeniero en tiempos de IA"', () => {
+    renderBlog('/blog')
+    expect(screen.getByRole('heading', { level: 1, name: /^Diario de un ingeniero en tiempos de IA/ })).toBeInTheDocument()
+  })
+
+  it("is called An Engineer's Journal in the Age of AI in English", () => {
+    renderBlog('/en/blog')
+    expect(screen.getByRole('heading', { level: 1, name: /^An Engineer's Journal in the Age of AI/ })).toBeInTheDocument()
+  })
+
+  it('is hidden while reading a note, so the article starts at the top', () => {
+    renderBlog('/blog?nota=tdd')
+    expect(screen.queryByText(/^Notas desde el trabajo diario/)).not.toBeInTheDocument()
+  })
+})
+
