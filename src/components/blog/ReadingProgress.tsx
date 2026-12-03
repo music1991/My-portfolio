@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { readingProgress } from "./scrollProgress";
 
 /** Thin bar fixed at the top of the screen. Updated with a ref + rAF: no React re-renders while scrolling. */
 export const ReadingProgress: React.FC = () => {
@@ -8,9 +9,11 @@ export const ReadingProgress: React.FC = () => {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const p = readingProgress({
+        scrollY: window.scrollY,
+        scrollHeight: document.documentElement.scrollHeight,
+        viewportHeight: window.innerHeight,
+      });
       if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
     };
     const onScroll = () => {
