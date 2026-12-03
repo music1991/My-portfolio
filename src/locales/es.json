@@ -547,26 +547,21 @@
     }
   },
   "blog": {
-    "nav": "Ingeniería y Humanos",
-    "title": "Sobre Ingeniería",
-    "titleNote": "(y humanos que emplean dicha ingeniería)",
+    "nav": "Un ingeniero en tiempos de IA",
+    "title": "Un ingeniero en tiempos de IA",
+    "titleNote": "(y lo que aprendo construyendo con ella)",
     "kicker": "Blog",
-    "subtitle": "Notas, decisiones y aprendizajes sobre cómo construir software que dure: arquitectura, IA aplicada, frontend y la práctica diaria de la ingeniería.",
+    "subtitle": "Notas desde el trabajo diario: cómo construyo software cuando la IA escribe código, qué prácticas siguen importando y qué aprendí llevando productos a producción.",
     "featured": "Destacado",
     "readTime": "{minutes} min de lectura",
     "readMore": "Leer artículo",
     "readLess": "Cerrar artículo",
     "count": "{count} artículos",
-    "construction": {
-      "title": "Página en construcción",
-      "text": "Estará lista pronto. Por ahora los artículos son de relleno (lorem ipsum).",
-      "badge": "En construcción"
-    },
     "teaser": {
       "kicker": "Nuevo · Blog",
-      "title": "Ingeniería & Humanos",
-      "text": "Un espacio donde escribo sobre lo que no entra en un repositorio: por qué elegí una arquitectura, cómo integro IA en productos reales, qué aprendí rompiendo cosas en producción y las prácticas que hacen que un equipo entregue mejor software.",
-      "more": "Más"
+      "title": "Un ingeniero en tiempos de IA",
+      "text": "Un espacio donde escribo sobre lo que no entra en un repositorio: cómo construyo software cuando la IA escribe código, qué prácticas siguen importando y qué aprendí rompiendo (y arreglando) cosas en producción.",
+      "more": "Leer las notas"
     },
     "categories": {
       "architecture": "Arquitectura",
@@ -575,51 +570,23 @@
       "practice": "Práctica profesional"
     },
     "posts": {
-      "clean-architecture-react": {
-        "title": "Lorem ipsum dolor sit amet consectetur",
-        "excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\nTotam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
-      },
-      "monolith-first": {
-        "title": "Sed do eiusmod tempor incididunt ut labore",
-        "excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\nTotam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
-      },
-      "rag-in-production": {
-        "title": "Ut enim ad minim veniam quis nostrud",
-        "excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\nTotam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
-      },
-      "agents-spec-driven": {
-        "title": "Duis aute irure dolor in reprehenderit",
-        "excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\nTotam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
-      },
-      "ai-adoption-teams": {
-        "title": "Excepteur sint occaecat cupidatat non proident",
-        "excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\nTotam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
-      },
-      "react-native-performance": {
-        "title": "Sunt in culpa qui officia deserunt mollit",
-        "excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\nTotam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
-      },
-      "design-systems-tokens": {
-        "title": "Nemo enim ipsam voluptatem quia voluptas",
-        "excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\nTotam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
-      },
-      "code-review-culture": {
-        "title": "Neque porro quisquam est qui dolorem",
-        "excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\nTotam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
-      },
-      "from-idea-to-mvp": {
-        "title": "Quis autem vel eum iure reprehenderit",
-        "excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\nTotam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
+      "tdd": {
+        "title": "¿Por qué falló? Es que no usaste TDD",
+        "excerpt": "Una introducción a Test-Driven Development: en qué consiste, qué riesgos aparecen cuando se omite, cuáles son sus costos, qué variantes existen y por qué cobra más relevancia cuando los agentes de IA escriben buena parte del código.",
+        "body": "Cuando un sistema falla, ya sea durante el desarrollo, en un entorno de pruebas o en producción, la causa rara vez está únicamente en el último cambio. Lo habitual es que provenga de modificaciones anteriores que nunca se verificaron de forma automática: comportamientos que dejaron de funcionar sin que el equipo lo advirtiera. Y cuanto más tarde se detecta un error, más costoso resulta corregirlo.\nTest-Driven Development aborda ese problema desde el origen: primero se define, mediante una prueba, qué debe hacer el código, y recién después se lo escribe. En esta nota explico en qué consiste, qué aporta, cuáles son sus costos y cómo lo aplico hoy en un flujo de trabajo con agentes de IA.\n## Qué es TDD\nTDD (Test-Driven Development, desarrollo guiado por pruebas) es una disciplina de desarrollo en la que cada cambio en el código de producción va precedido por una prueba automatizada que define el comportamiento esperado. Kent Beck la formalizó a fines de los años 90 como parte de Extreme Programming y la desarrolló en su libro Test-Driven Development: By Example (2002).\nAunque genera una suite de pruebas, TDD no es principalmente una técnica de testing sino de diseño. Escribir la prueba primero obliga a definir la interfaz, las entradas, las salidas y los casos límite antes de pensar en la implementación. La prueba funciona como una especificación ejecutable del comportamiento.\nEl proceso se organiza en ciclos cortos, de pocos minutos cada uno:\n- Rojo: se escribe una prueba que expresa un comportamiento todavía no implementado y se verifica que falle. Ese fallo confirma que la prueba es válida y que efectivamente evalúa algo.\n- Verde: se escribe el código mínimo necesario para que la prueba pase, sin anticipar requisitos que todavía no existen.\n- Refactor: con todas las pruebas en verde, se mejora la estructura interna (nombres, duplicación, responsabilidades) sin alterar el comportamiento observable.\nRobert C. Martin resumió la disciplina en tres reglas: no escribir código de producción salvo para hacer pasar una prueba que falla; no escribir más de una prueba de lo necesario para que falle; y no escribir más código de producción del necesario para que esa prueba pase.\nEl resultado es un sistema en el que cada comportamiento relevante está respaldado por una prueba rápida, aislada y repetible, que se ejecuta de forma continua tanto en el entorno local como en el pipeline de integración continua.\n## El costo de no aplicarlo\nSin pruebas que guíen el desarrollo, la verificación depende de pruebas manuales y de la memoria del equipo. El riesgo principal no está en el cambio que se está haciendo, sino en las regresiones: comportamientos existentes que se rompen en otra parte del sistema sin que nadie lo detecte. Una regla de negocio modificada que altera otra, un refactor que elimina un caso límite, un hotfix urgente que corrige un error e introduce uno nuevo.\nEsos errores suelen detectarse en producción, muchas veces por un cliente. Y un defecto encontrado en producción cuesta mucho más que el mismo defecto encontrado durante el desarrollo: soporte, diagnóstico bajo presión, un hotfix y pérdida de confianza.\nCon el tiempo aparece un efecto más grave: el miedo a modificar el código. Si no hay forma confiable de saber qué se rompe, nadie quiere refactorizar ni migrar, y la calidad del sistema se degrada de forma progresiva.\n## Beneficios\n- Refactorización segura: cualquier cambio que altere un comportamiento existente se detecta en segundos.\n- Detección temprana de defectos: los errores aparecen en el entorno local o en el pipeline de integración continua, no en producción.\n- Mejor diseño: un código difícil de probar suele indicar un problema de diseño. TDD favorece funciones pequeñas, responsabilidades claras y dependencias explícitas.\n- Documentación viva: las pruebas describen el comportamiento del sistema y no se desactualizan, porque una prueba que deja de reflejar la realidad falla.\n- Avance incremental: cada prueba en verde es un punto estable al que se puede volver en cualquier momento.\n## Costos y límites\nTDD tiene costos que conviene reconocer. Al principio reduce la velocidad de desarrollo, exige una curva de aprendizaje real y, si se aplica mal, produce pruebas frágiles: cuando se prueban detalles de implementación en lugar de comportamiento, cada refactorización rompe pruebas que no deberían romperse. La inversión se recupera cuando el código empieza a cambiar con frecuencia, que en un producto en producción es la situación habitual.\nTampoco es la herramienta adecuada para todos los casos. En prototipos descartables, exploraciones técnicas (spikes) o ajustes visuales de una interfaz, conviene validar primero la idea y, si el código se conserva, reescribirlo después guiado por pruebas.\n## Variantes\nEl principio es el mismo en todos los casos (la prueba guía el código), pero existen distintas escuelas:\n- Escuela clásica o de Chicago: enfoque inside-out, desde las piezas del dominio hacia las capas externas, con un uso mínimo de mocks.\n- Escuela de Londres o mockist: enfoque outside-in, desde el caso de uso visible, simulando con mocks las colaboraciones que todavía no existen.\n- ATDD (Acceptance Test-Driven Development): el equipo y el negocio definen pruebas de aceptación antes de desarrollar cada historia.\n- BDD (Behavior-Driven Development): el comportamiento se describe en escenarios Dado / Cuando / Entonces, legibles por personas no técnicas.\n- TCR (test && commit || revert): si las pruebas pasan, el cambio se confirma; si fallan, se descarta. Obliga a trabajar en pasos mínimos.\n## TDD en el desarrollo con agentes de IA\nLos agentes de IA generan en segundos código que antes llevaba horas. Lejos de volver innecesario a TDD, esto lo hace más relevante: la IA produce código que parece correcto, y las pruebas son el mecanismo que demuestra si realmente lo es.\nEn mi flujo de trabajo actual, primero redacto la especificación de la funcionalidad con sus casos límite y la traduzco a pruebas que fallan. Recién entonces le entrego al agente la especificación y las pruebas para que itere hasta que todas pasen. Después reviso el código con el mismo criterio que aplicaría al de un compañero, y la suite se ejecuta en el pipeline de integración continua en cada cambio.\nLas pruebas son la parte que no delego, porque ahí reside el criterio de negocio. Si el agente escribe también las pruebas, puede terminar validando su propio error.\nEn mi experiencia en el sector fintech, incorporar pruebas con Jest y React Testing Library en los flujos críticos fue parte de llevar los incidentes de frontend en producción a casi cero. El resultado no vino de una herramienta nueva, sino de una disciplina sostenida.\n## Versión interactiva\nPara complementar esta nota preparé una página interactiva que compara los mismos diez cambios realizados por un equipo con TDD y otro sin TDD, recorre el ciclo rojo, verde y refactor con código real y resume las principales variantes."
       }
+    },
+    "countOne": "{count} artículo",
+    "interactive": {
+      "title": "Versión interactiva",
+      "text": "Mirá los mismos diez cambios hechos con y sin TDD, recorré el ciclo rojo, verde y refactor con código real, y compará las variantes.",
+      "cta": "Abrir la versión interactiva"
+    },
+    "reader": {
+      "tabs": "Pestañas del blog",
+      "all": "Todas las notas",
+      "toc": "En esta nota",
+      "back": "Volver a las notas"
     }
   }
 }
