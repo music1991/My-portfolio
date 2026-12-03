@@ -5,6 +5,9 @@ import { LanguageSelector } from "../components/LanguajeSelector";
 import ThemeToggle from "../components/ThemeToggle";
 import { useNavigate, useLocation } from "react-router-dom";
 
+/** A nav entry goes to a route (`to`), scrolls to a home section (`section`) or opens a link (`url`). */
+type NavItem = { id: number; title: string; to?: string; section?: string; url?: string; newTab?: boolean };
+
 const Navbar: React.FC = () => {
   const { t, localize } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -59,7 +62,7 @@ const Navbar: React.FC = () => {
     }
   };
 
-  const handleNavItemClick = (item: any) => {
+  const handleNavItemClick = (item: NavItem) => {
     if (item.to) {
        if (item.to === "/" && location.pathname === localize("/")) {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -72,7 +75,7 @@ const Navbar: React.FC = () => {
     setIsMobileMenuOpen(false);
   };
 
-  const navItems = [
+  const navItems: NavItem[] = [
     { id: 0, title: t("general.home"), to: "/"}, 
     { id: 1, title: t("projects.text"), section: "projects" }, 
     // { id: 2, title: "CV", url: "/cv/Soraire_Sebastian_CV.pdf", newTab: true },

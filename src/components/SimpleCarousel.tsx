@@ -17,9 +17,7 @@ export default function SimpleCarousel({ items, autoPlayMs = 3000 }: Props) {
   const pausedRef = useRef(false);
   const progressRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | null>(null);
-  const sliderRef = useRef<ReturnType<typeof useKeenSlider>[1] | null>(
-    null
-  );
+  const sliderRef = useRef<ReturnType<typeof useKeenSlider<HTMLDivElement>>[1] | null>(null);
 
   const [ref, slider] = useKeenSlider<HTMLDivElement>({
     loop: items.length > 1,
@@ -30,7 +28,6 @@ export default function SimpleCarousel({ items, autoPlayMs = 3000 }: Props) {
   });
 
   useEffect(() => {
-    // @ts-ignore
     sliderRef.current = slider;
   }, [slider]);
 
