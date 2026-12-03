@@ -1,4 +1,4 @@
-import { LANGUAGES, OG_IMAGE, SITE_NAME, localizePath, parsePath } from './site'
+import { DEFAULT_LANGUAGE, LANGUAGES, OG_IMAGE, absoluteUrl, SITE_NAME, localizePath, parsePath } from './site'
 import type { Language } from './site'
 
 /**
@@ -97,3 +97,9 @@ export const listPages = (): PageMeta[] =>
 
 /** URL pathname for a page, e.g. { path: "/about", lang: "en" } → "/en/about". */
 export const pageUrlPath = (meta: Pick<PageMeta, 'path' | 'lang'>) => localizePath(meta.path, meta.lang)
+
+/** hreflang alternates of a language-less path: one per language plus x-default (Spanish). */
+export const alternateUrls = (path: string): { hreflang: string; href: string }[] => [
+  ...LANGUAGES.map(lang => ({ hreflang: lang, href: absoluteUrl(localizePath(path, lang)) })),
+  { hreflang: 'x-default', href: absoluteUrl(localizePath(path, DEFAULT_LANGUAGE)) },
+]
