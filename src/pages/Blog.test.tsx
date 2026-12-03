@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { LanguageSelector } from '../components/LanguajeSelector'
 import { LanguageProvider } from '../context/Language'
 import BlogPage from './Blog'
 
@@ -18,6 +19,7 @@ const renderBlog = (url: string) =>
   render(
     <MemoryRouter initialEntries={[url]}>
       <LanguageProvider>
+        <LanguageSelector />
         <Routes>
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/en/blog" element={<BlogPage />} />
@@ -58,6 +60,12 @@ describe('blog post reader', () => {
     const [, second] = within(index).getAllByRole('link')
     await userEvent.click(second)
     expect(second).toHaveAttribute('aria-current', 'location')
+  })
+
+  it('keeps the post open when switching language', async () => {
+    renderBlog('/blog?nota=tdd')
+    await userEvent.click(screen.getByRole('button', { name: 'EN' }))
+    expect(screen.getByRole('heading', { level: 1, name: "Why did it fail? You didn't use TDD" })).toBeInTheDocument()
   })
 
   it('goes back to the list and removes the post tab when it is closed', async () => {
