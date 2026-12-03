@@ -17,6 +17,7 @@
     "jsx": "react-jsx",
 
     "resolveJsonModule": true,
+    "allowJs": true,
     "esModuleInterop": true,
 
     /* Linting */
