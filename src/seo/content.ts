@@ -1,7 +1,7 @@
 import en from '../locales/en.json'
 import es from '../locales/es.json'
 import { DATA } from '../entities/lib/projects'
-import { BLOG_POSTS } from '../entities/lib/blog'
+import { BLOG_POSTS, parseBody } from '../entities/lib/blog'
 import { escape } from './render'
 import { localizePath } from './site'
 import type { Language } from './site'
@@ -82,6 +82,16 @@ const pick = (dict: Dict, key: string): string => {
 
 const text = (value: string) => escape(value.replace(/\s*\n\s*/g, ' ').trim())
 const paragraphs = (value: string) => value.split('\n').filter(Boolean).map(p => `<p>${escape(p)}</p>`).join('')
+const postBody = (value: string) =>
+  parseBody(value)
+    .map(block =>
+      block.type === 'heading'
+        ? `<h3>${escape(block.text)}</h3>`
+        : block.type === 'list'
+          ? `<ul>${block.items.map(i => `<li>${escape(i)}</li>`).join('')}</ul>`
+          : `<p>${escape(block.text)}</p>`,
+    )
+    .join('')
 const list = (items: string[]) => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`
 const external = (href: string, label: string) => `<a href="${escape(href)}" rel="noopener">${escape(label)}</a>`
 
@@ -152,7 +162,7 @@ const about = (lang: Language, d: Dict) => {
 const blog = (_lang: Language, d: Dict) => {
   const posts = BLOG_POSTS.map(post => {
     const copy = d.blog.posts[post.id as keyof typeof d.blog.posts]
-    return `<article id="post-${post.id}"><h2>${escape(copy.title)}</h2><p><time datetime="${post.date}">${post.date}</time> · ${escape(d.blog.categories[post.category])}</p>${paragraphs(copy.body)}</article>`
+    return `<article id="post-${post.id}"><h2>${escape(copy.title)}</h2><p><time datetime="${post.date}">${post.date}</time> · ${escape(d.blog.categories[post.category])}</p>${postBody(copy.body)}</article>`
   })
   return [`<h1>${escape(d.blog.title)}</h1>`, `<p>${escape(d.blog.subtitle)}</p>`, ...posts]
 }

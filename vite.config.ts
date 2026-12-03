@@ -8,7 +8,8 @@ import { renderPageContent } from './src/seo/content'
 import { getMeta, listPages, pageUrlPath } from './src/seo/pages'
 import type { PageMeta } from './src/seo/pages'
 import { renderSeoTags } from './src/seo/render'
-import { DEFAULT_LANGUAGE, LANGUAGES, absoluteUrl } from './src/seo/site'
+import { renderSitemap } from './src/seo/sitemap'
+import { DEFAULT_LANGUAGE } from './src/seo/site'
 import { images } from './vite-plugins/images'
 
 const OUT_DIR = 'dist'
@@ -27,33 +28,6 @@ const withPage = (html: string, page: PageMeta) =>
 
 /** "/" → index.html, "/en" → en.html, "/en/about" → en/about.html. */
 const htmlFileFor = (urlPath: string) => (urlPath === '/' ? 'index.html' : `${urlPath.slice(1)}.html`)
-
-const renderSitemap = (pages: PageMeta[]) => {
-  const lastmod = new Date().toISOString().slice(0, 10)
-  const urls = pages
-    .filter(page => page.indexable)
-    .map(page => {
-      const alternates = [
-        ...LANGUAGES.map(lang => ({ hreflang: lang, href: absoluteUrl(pageUrlPath({ path: page.path, lang })) })),
-        { hreflang: 'x-default', href: absoluteUrl(pageUrlPath({ path: page.path, lang: DEFAULT_LANGUAGE })) },
-      ]
-      return [
-        '  <url>',
-        `    <loc>${absoluteUrl(pageUrlPath(page))}</loc>`,
-        `    <lastmod>${lastmod}</lastmod>`,
-        ...alternates.map(a => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`),
-        '  </url>',
-      ].join('\n')
-    })
-
-  return [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-    ...urls,
-    '</urlset>',
-    '',
-  ].join('\n')
-}
 
 /**
  * Static SEO without SSR: every route gets its own HTML file with the right <head>
@@ -82,7 +56,7 @@ const seo = (): Plugin => {
           await writeFile(file, withPage(shell, page))
         }),
       )
-      await writeFile(path.join(outDir, 'sitemap.xml'), renderSitemap(pages))
+      await writeFile(path.join(outDir, 'sitemap.xml'), renderSitemap(pages, new Date().toISOString().slice(0, 10)))
 
       this.info(`pre-rendered ${pages.length} pages + sitemap.xml`)
     },

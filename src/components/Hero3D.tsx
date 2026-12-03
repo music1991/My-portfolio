@@ -16,6 +16,7 @@ import { useLanguage } from "../context/Language";
 import { useTheme } from "../context/Theme";
 import images from "../images.json";
 import { HERO_PHOTO } from "../entities/lib/images";
+import { PRIMARY_BUTTON } from "./ui/buttonStyles";
 
 const HeroGrid = lazy(() => import("./HeroGrid"));
 
@@ -177,7 +178,7 @@ export default function Hero3D() {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] pl-7 pr-6 py-3 bg-accent text-accent-foreground font-semibold text-sm hover:bg-accent/90 transition-colors"
+                className={PRIMARY_BUTTON}
               >
                 {t("hero.ctaProjects")}
               </a>
@@ -222,7 +223,7 @@ export default function Hero3D() {
 
           <Link
             to={localize("/about")}
-            className="inline-flex items-center gap-2 min-h-[44px] text-foreground/70 hover:text-accent font-medium text-sm transition-all duration-300 hover:translate-x-1"
+            className={PRIMARY_BUTTON}
           >
             {t("aboutMe.more")}
             <ArrowUpRight className="w-4 h-4" />
