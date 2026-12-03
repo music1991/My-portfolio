@@ -58,8 +58,9 @@ export const parseBody = (body: string): BodyBlock[] => {
     if (!line) continue;
     if (line.startsWith("## ")) {
       const text = line.slice(3);
-      let id = slugify(text) || "section";
-      for (let n = 2; used.has(id); n++) id = `${slugify(text)}-${n}`;
+      const base = slugify(text) || "section";
+      let id = base;
+      for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
       used.add(id);
       blocks.push({ type: "heading", text, id });
     } else if (line.startsWith("- ")) {

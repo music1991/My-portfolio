@@ -17,6 +17,7 @@
     "jsx": "react-jsx",
 
     "resolveJsonModule": true,
+    "allowJs": true,
     "esModuleInterop": true,
 
     /* Linting */
@@ -27,5 +28,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
 }
