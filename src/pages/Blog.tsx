@@ -471,30 +471,31 @@ const BlogPage: React.FC = () => {
   );
 
   const showSidebar = !reading && sidebarItems.length > 1;
-  const HeroTitle = reading ? "p" : "h1";
 
   return (
     <main className="min-h-screen bg-background text-foreground font-sans">
-      <header className="relative overflow-hidden text-center pt-32 pb-14 px-6 bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-md">
-        <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(currentColor_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-        <div className="relative">
-          <p className="font-mono text-xs tracking-[0.3em] uppercase opacity-80">{t("blog.kicker")}</p>
-          {/* While reading, the post title is the page's h1. */}
-          <HeroTitle className="mt-3 text-4xl md:text-5xl font-bold">
-            {t("blog.title")}
-            <span className="block mt-2 text-xl md:text-2xl font-medium italic opacity-85">{t("blog.titleNote")}</span>
-          </HeroTitle>
-          <p className="mt-4 max-w-2xl mx-auto text-lg opacity-90">{t("blog.subtitle")}</p>
-          <p className="mt-4 font-mono text-xs opacity-70">
-            {(BLOG_POSTS.length === 1 ? t("blog.countOne") : t("blog.count")).replace("{count}", String(BLOG_POSTS.length))}
-          </p>
-        </div>
-      </header>
+      {/* The journal header only introduces the list: while reading, the article starts below the navbar. */}
+      {!reading && (
+        <header className="relative overflow-hidden text-center pt-32 pb-14 px-6 bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-md">
+          <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(currentColor_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+          <div className="relative">
+            <p className="font-mono text-xs tracking-[0.3em] uppercase opacity-80">{t("blog.kicker")}</p>
+            <h1 className="mt-3 text-4xl md:text-5xl font-bold">
+              {t("blog.title")}
+              <span className="block mt-2 text-xl md:text-2xl font-medium italic opacity-85">{t("blog.titleNote")}</span>
+            </h1>
+            <p className="mt-4 max-w-2xl mx-auto text-lg opacity-90">{t("blog.subtitle")}</p>
+            <p className="mt-4 font-mono text-xs opacity-70">
+              {(BLOG_POSTS.length === 1 ? t("blog.countOne") : t("blog.count")).replace("{count}", String(BLOG_POSTS.length))}
+            </p>
+          </div>
+        </header>
+      )}
 
       {showSidebar && <AboutSidebar items={sidebarItems} open={sidebarOpen} onToggle={() => setSidebarOpen((o) => !o)} />}
 
       <div className={`transition-[padding] duration-300 ease-out ${showSidebar && sidebarOpen ? "lg:pr-64" : ""}`}>
-        <div className={`${reading ? "max-w-6xl" : "max-w-5xl"} mx-auto px-6 md:px-10 pt-10 pb-20`}>
+        <div className={`${reading ? "max-w-6xl" : "max-w-5xl"} mx-auto px-6 md:px-10 ${reading ? "pt-28" : "pt-10"} pb-20`}>
           <BlogTabs tabPost={tabPost} reading={reading} onList={showList} onRead={openReader} onClose={closeTab} />
 
           <div className="pt-10" role="tabpanel">
