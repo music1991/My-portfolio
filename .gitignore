@@ -29,3 +29,7 @@ server/.env
 # Local-only folders
 unused-images/
 docs/
+
+# Claude Code local config/skills and agent handoff notes
+.claude/
+handoff_*.md

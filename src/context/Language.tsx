@@ -17,8 +17,11 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-function pick(obj: any, path: string) {
-  return path.split('.').reduce((acc: any, k) => (acc ? acc[k] : undefined), obj);
+function pick(obj: unknown, path: string): unknown {
+  return path.split('.').reduce<unknown>(
+    (acc, k) => (acc && typeof acc === 'object' ? (acc as Record<string, unknown>)[k] : undefined),
+    obj,
+  );
 }
 
 /** The language comes from the URL ("/en/..." → English, otherwise Spanish), so each one is indexable. */
@@ -28,7 +31,8 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   const { lang: language, path } = parsePath(location.pathname);
 
   const setLanguage = (lang: Language) => {
-    if (lang !== language) navigate(localizePath(path, lang) + location.hash);
+    // Keep the query (?nota=<id>) and the hash: only the language changes.
+    if (lang !== language) navigate(localizePath(path, lang) + location.search + location.hash);
   };
 
   const getDict = () => (language === 'en' ? en : es);

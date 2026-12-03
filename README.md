@@ -1,81 +1,93 @@
-# Personal Portfolio
+# Sebastián Soraire · Portfolio
 
-Personal portfolio website built with **React, TypeScript, and Vite**.  
-This project presents my professional profile, experience, education, and interests in a clean and structured format.
+[![CI](https://github.com/music1991/My-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/music1991/My-portfolio/actions/workflows/ci.yml)
 
-It is intended as a technical and professional introduction for recruiters, collaborators, and development teams.
+Personal portfolio and journal: **[ing-soraire.24studio.net](https://ing-soraire.24studio.net)**.
+Bilingual (es/en), statically pre-rendered for SEO, with a contact form backed by a small Node API
+and a journal ("Diario de un ingeniero en tiempos de IA") with interactive companion pages.
 
----
+## Stack
 
-## Features
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, Framer Motion, React Three Fiber
+- **Backend:** Express (self-hosted) or Vercel serverless, Resend for email
+- **Quality:** Vitest, Testing Library, ESLint, GitHub Actions
 
-- Personal and professional project showcase  
-- Work experience from previous companies  
-- Education and academic background  
-- Hobbies and personal interests  
-- Contact and LinkedIn integration  
-- Modern, fast, and maintainable frontend setup  
+## Architecture
 
----
-
-## Tech Stack
-
-- React  
-- TypeScript  
-- Vite  
-- Modern CSS / styling solutions  
-- ESLint for code quality  
-
----
-
-## Project Structure
-
-The portfolio is organized into clear sections to ensure readability and easy navigation:
-
-- **About** – Professional overview and background  
-- **Projects** – Personal and professional work  
-- **Education** – Academic background and training  
-- **Hobbies & Interests** – Personal interests outside of work  
-- **Contact** – Ways to get in touch  
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (latest LTS recommended)
-- npm or yarn
-
-### Installation
-
-```bash
-npm install
+```
+src/
+  pages/, sections/, components/   UI
+  components/blog/                 journal reader: index, active section, reading progress
+  context/                         language (from the URL) and theme
+  seo/                             per-route meta, <head> tags, sitemap: shared by the app and the build
+  entities/lib/                    content and pure helpers (projects, stack, journal posts and parser)
+  locales/                         es.json / en.json
+public/labs/                       interactive companion pages (e.g. the TDD simulator) and their models
+server/
+  lib/contact.cjs                  contact module: validation, HTML-safe email, error handling
+  server.cjs                       Express: static site + /api (production)
+api/                               Vercel adapters over the same contact module
+vite.config.ts                     build plugin that pre-renders one HTML per route + sitemap.xml
 ```
 
-## Producción en VPS con Nginx
+Key decisions:
 
-El sitio se compila como archivos estáticos, con una página HTML pre-renderizada
-para cada ruta e idioma para que los buscadores reciban sus metadatos SEO sin
-ejecutar JavaScript.
+- **Static SEO without SSR.** At build time every route and language gets its own HTML with title,
+  canonical, hreflang and Open Graph tags plus its content as plain HTML. React mounts on top as usual.
+- **Language lives in the URL** (`/blog` is Spanish, `/en/blog` English), so both versions are indexable.
+  Switching language keeps the rest of the URL, including the open post (`?nota=<id>`).
+- **One contact module, two adapters.** `createContactHandler` takes the email sender as a dependency,
+  so it is tested without network calls and shared by Express and Vercel.
+- **Interactive pages keep their logic in plain modules.** `public/labs/tdd-simulator.js` is imported
+  by the page and by the tests, so the numbers the page shows are the ones the tests check.
 
-1. Ejecutá `npm run build` y publicá el **contenido** de `dist/` en el directorio
-   raíz configurado para el dominio.
-2. El administrador del VPS debe configurar Nginx para servir esos archivos
-   directamente, no reenviar todas las solicitudes a un proceso Node. El
-   fragmento [deploy/nginx-site.locations.conf](./deploy/nginx-site.locations.conf)
-   debe incluirse dentro del `server` HTTPS existente. Conservá el bloque TLS
-   actual y configurá `root` para que apunte al directorio publicado.
-3. El fragmento sirve las rutas pre-renderizadas (`/`, `/about`, `/contact`,
-   `/en`, `/en/about` y `/en/contact`) y usa `index.html` como fallback. La API
-   del formulario se limita a `/api/` y se reenvía a `127.0.0.1:8787`.
-4. El servidor Node de `server/server.cjs` debe estar en ejecución en el puerto
-   `8787` y tener configuradas sus variables `RESEND_API_KEY`, `EMAIL_FROM` y
-   `TO_EMAIL`. Si la API se aloja en otra URL, definí `VITE_CONTACT_API` al
-   compilar el frontend.
-5. Antes de aplicar la configuración, el administrador debe validar Nginx con
-   `nginx -t` y recargarlo usando el procedimiento del VPS.
+## Testing
 
-No reemplaces toda la configuración del dominio por el fragmento: debe
-integrarse en el `server` HTTPS existente para conservar los certificados y
-ajustes TLS.
+Tests are written test-first against public interfaces. Only system boundaries are replaced:
+the email provider (an in-memory outbox) and browser APIs jsdom lacks (`matchMedia`, `scrollIntoView`).
+
+| Area | What is covered |
+| --- | --- |
+| Contact API | method, required fields and email validation, HTML escaping, single-line subject, provider failures |
+| SEO | language resolution from the URL, canonical/hreflang/robots tags, per-page titles, sitemap |
+| Journal reader | opening a post from `?nota=`, English version, unknown ids, index, closing the tab, switching language |
+| Journal content | every post complete in es/en, same sections in both, interactive page exists; body parser |
+| TDD simulator | running totals per team and the story the page tells over the ten changes |
+| i18n | Spanish and English have the same keys |
+
+```bash
+pnpm test          # run once
+pnpm test:watch    # watch mode
+pnpm coverage      # coverage report
+```
+
+## Workflow
+
+One branch per change, merged into `test` through a pull request; `test` is merged into `main`.
+CI runs lint, tests and build on every pull request and on pushes to `test` and `main`.
+
+## Getting started
+
+Requires Node 22 and pnpm.
+
+```bash
+pnpm install
+pnpm dev           # http://localhost:5173 (proxies /api to localhost:8787)
+```
+
+To run the API locally, create `server/.env` (never commit it):
+
+```
+RESEND_API_KEY=...
+EMAIL_FROM=...
+TO_EMAIL=...
+PORT=8787
+```
+
+and start it with `pnpm start`.
+
+## Production
+
+`pnpm build` writes the site to `dist/`. `server/server.cjs` serves `dist/` (pre-rendered pages,
+security headers, long-lived cache for hashed assets, SPA fallback) and the `/api` routes. It listens
+on `PORT` (default `3847`) on `127.0.0.1`, behind Nginx.

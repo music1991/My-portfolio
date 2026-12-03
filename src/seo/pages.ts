@@ -1,4 +1,4 @@
-import { LANGUAGES, OG_IMAGE, SITE_NAME, localizePath, parsePath } from './site'
+import { DEFAULT_LANGUAGE, LANGUAGES, OG_IMAGE, absoluteUrl, SITE_NAME, localizePath, parsePath } from './site'
 import type { Language } from './site'
 
 /**
@@ -49,14 +49,14 @@ const STATIC_PAGES: Record<string, Record<Language, PageCopy>> = {
   },
   '/blog': {
     es: {
-      title: 'Sobre Ingeniería y Humanos (Blog) | Sebastián Soraire',
+      title: 'Diario de un ingeniero en tiempos de IA | Sebastián Soraire',
       description:
-        'Artículos sobre ingeniería de software: arquitectura, IA aplicada, agentes y RAG, frontend con React y React Native, y la práctica diaria de construir productos.',
+        'Notas sobre cómo construir software en tiempos de IA: TDD, agentes, arquitectura y la práctica diaria de llevar productos a producción.',
     },
     en: {
-      title: 'On Engineering and Humans (Blog) | Sebastián Soraire',
+      title: "An Engineer's Journal in the Age of AI | Sebastián Soraire",
       description:
-        'Articles on software engineering: architecture, applied AI, agents and RAG, frontend with React and React Native, and the everyday practice of building products.',
+        'Notes on building software in the age of AI: TDD, agents, architecture and the everyday practice of shipping products to production.',
     },
   },
   '/contact': {
@@ -97,3 +97,9 @@ export const listPages = (): PageMeta[] =>
 
 /** URL pathname for a page, e.g. { path: "/about", lang: "en" } → "/en/about". */
 export const pageUrlPath = (meta: Pick<PageMeta, 'path' | 'lang'>) => localizePath(meta.path, meta.lang)
+
+/** hreflang alternates of a language-less path: one per language plus x-default (Spanish). */
+export const alternateUrls = (path: string): { hreflang: string; href: string }[] => [
+  ...LANGUAGES.map(lang => ({ hreflang: lang, href: absoluteUrl(localizePath(path, lang)) })),
+  { hreflang: 'x-default', href: absoluteUrl(localizePath(path, DEFAULT_LANGUAGE)) },
+]
