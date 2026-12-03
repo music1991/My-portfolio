@@ -49,14 +49,14 @@ const STATIC_PAGES: Record<string, Record<Language, PageCopy>> = {
   },
   '/blog': {
     es: {
-      title: 'Sobre Ingeniería y Humanos (Blog) | Sebastián Soraire',
+      title: 'Un ingeniero en tiempos de IA (Blog) | Sebastián Soraire',
       description:
-        'Artículos sobre ingeniería de software: arquitectura, IA aplicada, agentes y RAG, frontend con React y React Native, y la práctica diaria de construir productos.',
+        'Notas sobre cómo construir software en tiempos de IA: TDD, agentes, arquitectura y la práctica diaria de llevar productos a producción.',
     },
     en: {
-      title: 'On Engineering and Humans (Blog) | Sebastián Soraire',
+      title: 'An Engineer in the Age of AI (Blog) | Sebastián Soraire',
       description:
-        'Articles on software engineering: architecture, applied AI, agents and RAG, frontend with React and React Native, and the everyday practice of building products.',
+        'Notes on building software in the age of AI: TDD, agents, architecture and the everyday practice of shipping products to production.',
     },
   },
   '/contact': {

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDD in Action | Sebastián Soraire</title>
+<meta name="description" content="Interactive simulator: the same ten changes made with and without TDD, the red, green, refactor cycle with real code, and the main TDD variants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#09090b">
+<script>
+  // Same theme preference as the portfolio (key "portfolio-theme", dark by default).
+  (function () {
+    var theme = 'dark';
+    try {
+      var stored = localStorage.getItem('portfolio-theme');
+      theme = stored === 'light' || stored === 'dark' ? stored : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    } catch (e) {}
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  })();
+</script>
+<style>
+/* VOICE   the portfolio's own voice: minimal, monochrome, one blue accent
+   IDEA    a test runner's report: every change lands red, green or escapes to production
+   PICTURE two lanes of the same ten changes, without and with TDD, filling cell by cell
+   COLOUR  portfolio tokens (zinc + blue #2563EB / #3B82F6); red, green, amber only as test states
+   TYPE    Space Grotesk headings + Archivo text + JetBrains Mono code, as in the portfolio
+   LAYOUT  gradient header like the blog, simulator card beneath; phone: stacked lanes */
+:root{--color-background:250 250 250;--color-foreground:9 9 11;--color-card:255 255 255;--color-primary:24 24 27;--color-primary-foreground:255 255 255;--color-muted:232 236 240;--color-muted-foreground:71 85 105;--color-border:228 228 231;--color-accent:37 99 235;--color-accent-foreground:255 255 255;--color-destructive:220 38 38;--ok:5 150 105;--warn:217 119 6;color-scheme:light}
+:root.dark{--color-background:9 9 11;--color-foreground:250 250 250;--color-card:24 24 27;--color-primary:250 250 250;--color-primary-foreground:9 9 11;--color-muted:39 39 42;--color-muted-foreground:161 161 170;--color-border:63 63 70;--color-accent:59 130 246;--color-accent-foreground:9 9 11;--color-destructive:248 113 113;--ok:52 211 153;--warn:251 191 36;color-scheme:dark}
+:root{--bg:rgb(var(--color-background));--ink:rgb(var(--color-foreground));--card:rgb(var(--color-card));--soft:rgb(var(--color-muted-foreground));--line:rgb(var(--color-border));--panel:rgb(var(--color-muted)/.45);--red:rgb(var(--color-destructive));--green:rgb(var(--ok));--blue:rgb(var(--color-accent));--amber:rgb(var(--warn));--code:#0f172a;--codeink:#e2e8f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,ui-sans-serif,system-ui,sans-serif;overflow-x:clip;transition:background-color .3s,color .3s}
+h1,h2,h3{font-family:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blue)}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.alt{background:var(--panel)}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:rgb(var(--color-background)/.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:14px}
+.top>a{text-decoration:none;font-weight:600;color:var(--ink);font-family:"Space Grotesk",sans-serif}
+.top>a:hover{color:var(--blue)}
+.nav{display:flex;gap:18px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--soft);white-space:nowrap;flex:none;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--blue)}
+.icon{width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:999px}
+.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dark .sun,:root:not(.dark) .moon{display:none}
+.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(48px,7vw,88px) max(5vw,16px);background:linear-gradient(90deg,rgb(var(--color-primary)),rgb(var(--color-accent)));color:rgb(var(--color-primary-foreground))}
+.hero::before{content:"";position:absolute;inset:0;opacity:.2;background-image:radial-gradient(currentColor 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at center,#000,transparent 75%);mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
+.hero .wrap{position:relative;max-width:860px}
+.hero p{margin-inline:auto}
+.kicker{font:600 13px "Space Grotesk",sans-serif;opacity:.85;margin-bottom:14px}
+.lede{font-size:18px;opacity:.9;margin-top:16px}
+.sim{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,28px);background:var(--card);box-shadow:0 10px 15px rgba(0,0,0,.06)}
+.simhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.change{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:600}
+.stepn{color:var(--soft);font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .2s,background-color .2s,color .2s,box-shadow .2s}
+button:hover{border-color:rgb(var(--color-accent)/.5);color:var(--blue)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--blue);color:rgb(var(--color-accent-foreground));border-color:var(--blue)}
+button.pri:hover{color:rgb(var(--color-accent-foreground));box-shadow:0 8px 20px rgb(var(--color-accent)/.25)}
+button[aria-pressed=true]{background:var(--blue);color:rgb(var(--color-accent-foreground));border-color:var(--blue)}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr) 190px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.lname{font-weight:600;font-family:"Space Grotesk",sans-serif}
+.lname small{display:block;color:var(--soft);font-weight:400;font-size:13px;font-family:Archivo,sans-serif}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.cell{aspect-ratio:1;border-radius:8px;border:1.5px dashed var(--line);display:grid;place-items:center;font:600 13px "JetBrains Mono",monospace;color:#fff;transition:transform .25s}
+.cell.now{transform:scale(1.12);box-shadow:0 0 0 2px var(--card),0 0 0 4px rgb(var(--color-accent)/.5)}
+.ok{background:var(--green);border:0}
+.bug{background:var(--red);border:0}
+.caught{background:var(--amber);border:0}
+.ref{background:var(--blue);border:0}
+.stats{display:grid;gap:6px;font-size:14px}
+.stat{display:flex;justify-content:space-between;gap:8px}
+.stat b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:8px;border-radius:4px;background:rgb(var(--color-muted));overflow:hidden}
+.meter i{display:block;height:100%;transition:width .4s}
+.note{font-size:15px;color:var(--soft);margin:4px 0 0}
+.note b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:16px}
+.verdict div{border-radius:12px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.verdict b{font-family:"Space Grotesk",sans-serif;font-size:28px;display:block;line-height:1.1}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cycle{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.cycle button[data-p=red][aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.cycle button[data-p=green][aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.codebox{background:var(--code);color:var(--codeink);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.codebar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font:13px "JetBrains Mono",monospace;color:#94a3b8;border-bottom:1px solid #1e293b}
+.codebar button{min-height:32px;padding:0 10px;font-size:13px;background:#1e293b;color:#e2e8f0;border-color:#334155}
+.codebar button:hover{color:#fff;border-color:#60a5fa}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.6 "JetBrains Mono",monospace}
+.run{padding:10px 16px;font:600 14px "JetBrains Mono",monospace;border-top:1px solid #1e293b}
+.run.fail{color:#f87171}.run.pass{color:#34d399}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.05);transition:border-color .3s,box-shadow .3s,transform .3s}
+.card:hover{border-color:rgb(var(--color-accent)/.5);box-shadow:0 10px 15px rgba(0,0,0,.08);transform:translateY(-2px)}
+.card p{font-size:15px;margin:0;color:var(--soft)}
+.card.cost h3{color:var(--amber)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.var{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.var dl{margin:0;display:grid;gap:10px;font-size:15px}
+.var dt{font-weight:600}
+.var dd{margin:0;color:var(--soft)}
+.flow{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;counter-reset:f}
+.flow li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;counter-increment:f}
+.flow li::before{content:counter(f);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 14px "Space Grotesk",sans-serif;background:rgb(var(--color-primary));color:rgb(var(--color-primary-foreground))}
+.flow li.r::before{background:var(--red);color:#fff}.flow li.g::before{background:var(--green);color:#fff}.flow li.b::before{background:var(--blue);color:#fff}
+.quote{border-left:4px solid var(--blue);padding:6px 0 6px 16px;margin:18px 0 0;font-size:17px}
+.small{font-size:13px;color:var(--soft)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:14px;color:var(--soft)}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:860px){.lane{grid-template-columns:minmax(0,1fr)}.two,.var{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nav{display:none}#theme{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.cell.now{transform:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a id="back" href="/en/blog?nota=tdd">← An Engineer in the Age of AI</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#simulator">Simulator</a><a href="#cycle">The cycle</a><a href="#benefits">Benefits</a><a href="#variants">Variants</a><a href="#ai">TDD and AI</a>
+  </nav>
+  <button id="theme" class="icon" type="button" aria-label="Toggle theme" title="Toggle theme">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">An Engineer in the Age of AI · Interactive version</p>
+    <h1>Same ten changes, two teams. Only one writes the test first.</h1>
+    <p class="lede">Test-Driven Development flips the usual order: write a failing test, add just enough code to make it pass, then clean up the design. Follow a shipping-cost function in an online store as change requests pile up, and see how each team copes.</p>
+  </div>
+</header>
+
+<section class="band" id="simulator">
+  <div class="wrap">
+    <div class="sim" aria-live="polite">
+      <div class="simhead">
+        <div>
+          <div class="stepn" id="stepn"></div>
+          <div class="change" id="change"></div>
+        </div>
+        <div class="ctrl">
+          <button id="prev" aria-label="Previous change">Previous</button>
+          <button id="next" class="pri">Next change</button>
+          <button id="play" aria-pressed="false">Play</button>
+          <button id="reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="lname">Without TDD<small>Code first, tests "if there's time"</small></div>
+        <div class="cells" id="cellsA"></div>
+        <div class="stats" id="statsA"></div>
+      </div>
+      <p class="note" id="noteA"></p>
+
+      <div class="lane" style="margin-top:10px">
+        <div class="lname">With TDD<small>Test first, every time</small></div>
+        <div class="cells" id="cellsB"></div>
+        <div class="stats" id="statsB"></div>
+      </div>
+      <p class="note" id="noteB"></p>
+
+      <div class="verdict" id="verdict"></div>
+
+      <div class="legend">
+        <span><i style="background:var(--green)"></i>Ships cleanly</span>
+        <span><i style="background:var(--amber)"></i>Bug caught by a test before release</span>
+        <span><i style="background:var(--red)"></i>Bug reaches production</span>
+        <span><i style="background:var(--blue)"></i>Safe refactor</span>
+      </div>
+      <p class="small" style="margin-top:10px">Illustrative example: bugs and time are shown in relative units, not measured on a real project.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="cycle">
+  <div class="wrap two">
+    <div>
+      <h2>Red, green, refactor</h2>
+      <p>TDD runs in short loops, often several times an hour. Each loop adds one small piece of behavior, and that piece is verified before you move on.</p>
+      <ol class="flow">
+        <li class="r"><div><b>Red.</b> Write a test for behavior that doesn't exist yet, and watch it fail. If it passes straight away, it isn't testing anything.</div></li>
+        <li class="g"><div><b>Green.</b> Write the simplest code that makes the test pass. Nothing more.</div></li>
+        <li class="b"><div><b>Refactor.</b> With the test green as your safety net, improve names, remove duplication and tidy up the structure.</div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="cycle" role="group" aria-label="Cycle phase">
+        <button data-p="red" aria-pressed="true">1. Red</button>
+        <button data-p="green" aria-pressed="false">2. Green</button>
+        <button data-p="refactor" aria-pressed="false">3. Refactor</button>
+      </div>
+      <div class="codebox">
+        <div class="codebar"><span>calculateShipping.test.js</span><button data-copy="t">Copy</button></div>
+        <pre id="codeT"></pre>
+      </div>
+      <div class="codebox" style="margin-top:12px">
+        <div class="codebar"><span>calculateShipping.js</span><button data-copy="i">Copy</button></div>
+        <pre id="codeI"></pre>
+        <div class="run" id="run"></div>
+      </div>
+      <p class="note" id="cycleNote" style="margin-top:12px"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="benefits">
+  <div class="wrap">
+    <h2>What you gain, and what it costs</h2>
+    <p>TDD isn't free: you move slower at the start. The investment pays off once the code starts changing often, which in a real product is almost always.</p>
+    <div class="grid3">
+      <div class="card"><h3>Fearless refactoring</h3><p>Reshape the code whenever you need to. If something breaks, a test tells you within seconds.</p></div>
+      <div class="card"><h3>Bugs caught early</h3><p>A bug found on your machine takes minutes to fix. The same bug found by a customer costs support time, a hotfix and trust.</p></div>
+      <div class="card"><h3>Better design</h3><p>Code that's hard to test is usually badly designed. Writing the test first nudges you toward small functions with clear dependencies.</p></div>
+      <div class="card"><h3>Documentation that stays true</h3><p>Tests describe what the system does and check themselves on every run. A new teammate can read them to learn the rules.</p></div>
+      <div class="card"><h3>Small, steady steps</h3><p>You always know where you stand: the last green test is a safe point to return to.</p></div>
+      <div class="card cost"><h3>What it costs</h3><p>More time up front, a real learning curve, and brittle tests if you check internal details instead of behavior.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="variants">
+  <div class="wrap">
+    <h2>There's more than one TDD</h2>
+    <p>The core idea never changes (the test drives the code), but several schools apply it differently. Pick one to see how it compares.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="var" id="varBody" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band" id="ai">
+  <div class="wrap two">
+    <div>
+      <h2>TDD with AI agents: the test is the contract</h2>
+      <p>An agent can write code in seconds, but it doesn't know what "working" means for your business. The test does. When the test comes first, the agent works toward a criterion you can verify, not a guess.</p>
+      <p class="quote">AI writes code that looks right. Tests show whether it actually is.</p>
+    </div>
+    <div>
+      <ol class="flow">
+        <li><div><b>Spec.</b> Describe what the feature must do, including its edge cases.</div></li>
+        <li class="r"><div><b>Tests.</b> Turn the spec into failing tests. This is the step I don't delegate: it's where the judgment lives.</div></li>
+        <li class="g"><div><b>Agent.</b> Hand the agent the spec and the tests, and let it iterate until everything passes.</div></li>
+        <li class="b"><div><b>Review and refactor.</b> Read the code as you would a teammate's. If you don't understand it, it doesn't get merged.</div></li>
+        <li><div><b>CI.</b> The full suite runs on every change before anything reaches production.</div></li>
+      </ol>
+      <p class="note" style="margin-top:16px">In my fintech work, adding Jest and React Testing Library tests to the critical flows was part of bringing frontend production incidents down to almost zero.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>When I'd skip it</h2>
+    <div class="grid3">
+      <div class="card"><h3>Throwaway prototypes</h3><p>If the code is going in the bin next week, validate the idea first.</p></div>
+      <div class="card"><h3>Spikes</h3><p>When you don't yet know how to solve something, explore freely, then rewrite it test-first.</p></div>
+      <div class="card"><h3>Pixel-level UI work</h3><p>Exact visual details are better checked by eye or with visual tests than with unit tests.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Sebastián Soraire · An Engineer in the Age of AI</span>
+    <span><a href="/en">Portfolio</a> · <a id="back2" href="/en/blog?nota=tdd">Back to the post</a></span>
+  </div>
+</footer>
+
+<script>
+{
+// Back links return to the post in the reader's language when they came from it.
+try{const r=new URL(document.referrer);if(r.origin===location.origin&&/\/blog$/.test(r.pathname)){const back=r.pathname+"?nota=tdd";document.getElementById("back").href=back;document.getElementById("back2").href=back}}catch(e){}
+document.getElementById("theme").onclick=()=>{const dark=!document.documentElement.classList.contains("dark");document.documentElement.classList.toggle("dark",dark);try{localStorage.setItem("portfolio-theme",dark?"dark":"light")}catch(e){}};
+const steps=[
+ {c:"Free shipping on orders over $50,000",a:["ok",1,"A quick if statement, and it works."],b:["ok",2,"Threshold test first, then the if. Slightly slower."]},
+ {c:"Surcharge for parcels over 20 kg",a:["ok",1,"Another if. Still works."],b:["ok",2,"New failing test, code, green."]},
+ {c:"SHIP10 coupon (10% off shipping)",a:["bug",1,"The coupon also applies to free shipping and produces a negative cost. Nobody notices."],b:["caught",2,"The free-shipping test turns red in CI. Fixed in minutes."]},
+ {c:"30% surcharge for Patagonia",a:["ok",1,"It works, though the function is now 40 lines long."],b:["ok",2,"One test per zone. The function stays small."]},
+ {c:"Refactor: move rates into a table",a:["bug",1,"While moving the rates, Patagonia loses its surcharge. It ships to production."],b:["ref",1.5,"Everything is reorganized with the suite green. No behavior changes."]},
+ {c:"Round to two decimals",a:["bug",1,"0.1 + 0.2 leaves amounts like 3500.0000001 on invoices."],b:["caught",1.5,"A decimals test fails before the merge."]},
+ {c:"Free in-store pickup",a:["ok",1,"Works."],b:["ok",1.5,"Test, code, green."]},
+ {c:"Friday: a customer reports the negative coupon",a:["bug",4,"A rushed hotfix fixes the coupon and breaks the weight surcharge."],b:["ok",1.5,"That bug never reached production. A quiet Friday."]},
+ {c:"A new developer joins the team",a:["ok",3,"Nobody remembers every rule. She asks around, tests by hand and loses days."],b:["ok",1.5,"She reads the tests: they're the complete list of shipping rules."]},
+ {c:"Migration to TypeScript",a:["ok",5,"Nobody wants to touch the function. It's done slowly, with lots of manual testing."],b:["ref",2,"Migrated file by file. The tests confirm nothing changed."]}
+];
+const N=steps.length;
+const tot=k=>steps.reduce((s,x)=>s+x[k][1],0);
+const MAX=Math.max(tot("a"),tot("b"));
+const label={ok:"✓",bug:"✕",caught:"!",ref:"↻"};
+const fmt=n=>String(+n.toFixed(1));
+let i=3,timer=null;
+const $=id=>document.getElementById(id);
+const sum=(k,f)=>steps.slice(0,i+1).filter(x=>f(x[k][0])).length;
+const time=k=>steps.slice(0,i+1).reduce((s,x)=>s+x[k][1],0);
+function cells(k){return steps.map((x,j)=>j<=i?`<div class="cell ${x[k][0]}${j===i?" now":""}" title="${x.c}">${label[x[k][0]]}</div>`:`<div class="cell" title="${x.c}"></div>`).join("")}
+function stats(k,col){const t=time(k);const prod=sum(k,s=>s==="bug"),ci=sum(k,s=>s==="caught");return `<div class="stat"><span>Bugs in production</span><b style="color:${prod?"var(--red)":"inherit"}">${prod}</b></div><div class="stat"><span>Caught by tests</span><b>${ci}</b></div><div class="stat"><span>Time spent</span><b>${fmt(t)} units</b></div><div class="meter"><i style="width:${t/MAX*100}%;background:${col}"></i></div>`}
+function render(){
+ const s=steps[i];
+ $("stepn").textContent=`Change ${i+1} of ${N}`;
+ $("change").textContent=s.c;
+ $("cellsA").innerHTML=cells("a");$("cellsB").innerHTML=cells("b");
+ $("statsA").innerHTML=stats("a","var(--red)");$("statsB").innerHTML=stats("b","var(--green)");
+ $("noteA").innerHTML="<b>Without TDD:</b> "+s.a[2];
+ $("noteB").innerHTML="<b>With TDD:</b> "+s.b[2];
+ const ta=time("a"),tb=time("b"),pa=sum("a",x=>x==="bug");
+ const lead=tb>ta?`So far the TDD team is ${fmt(tb-ta)} units behind. That's the up-front investment.`:tb<ta?`The team without TDD has already spent ${fmt(ta-tb)} more units, mostly fixing bugs.`:"Both teams have spent the same amount of time.";
+ $("verdict").innerHTML=`<div><b>${pa}</b>${pa===1?"bug":"bugs"} reached customers without TDD, versus 0 with it.</div><div><b>${ta>tb?"Without TDD":"With TDD"}</b>${lead}</div>`;
+ $("prev").disabled=i===0;$("next").disabled=i===N-1;
+}
+function stop(){clearInterval(timer);timer=null;$("play").setAttribute("aria-pressed","false");$("play").textContent="Play"}
+$("next").onclick=()=>{stop();if(i<N-1){i++;render()}};
+$("prev").onclick=()=>{stop();if(i>0){i--;render()}};
+$("reset").onclick=()=>{stop();i=0;render()};
+$("play").onclick=()=>{if(timer){stop();return}if(i===N-1)i=0;render();$("play").setAttribute("aria-pressed","true");$("play").textContent="Pause";timer=setInterval(()=>{if(i<N-1){i++;render()}else stop()},1300)};
+render();
+
+const testCode=`import { calculateShipping } from "./calculateShipping";
+
+test("shipping is free from $50,000", () => {
+  expect(calculateShipping({ total: 50000 })).toBe(0);
+});
+
+test("charges the base rate below the threshold", () => {
+  expect(calculateShipping({ total: 12000 })).toBe(3500);
+});`;
+const phases={
+ red:{i:`export function calculateShipping({ total }) {
+  // the rule doesn't exist yet
+}`,run:["fail","✕ 2 tests failed  ·  Expected: 0  ·  Received: undefined"],n:"The test describes the behavior before it exists. Seeing it fail proves it's checking something real."},
+ green:{i:`export function calculateShipping({ total }) {
+  if (total >= 50000) return 0;
+  return 3500;
+}`,run:["pass","✓ 2 tests passed"],n:"The minimum code to turn the tests green. It isn't pretty yet, and that's fine: make it work first."},
+ refactor:{i:`const FREE_SHIPPING_THRESHOLD = 50000;
+const BASE_RATE = 3500;
+
+const isFreeShipping = (total) => total >= FREE_SHIPPING_THRESHOLD;
+
+export function calculateShipping({ total }) {
+  return isFreeShipping(total) ? 0 : BASE_RATE;
+}`,run:["pass","✓ 2 tests passed  ·  same behavior, better design"],n:"Clear names and no magic numbers. The tests stay green, so the change is safe."}
+};
+let phase="red";
+function showPhase(p){phase=p;const f=phases[p];$("codeT").textContent=testCode;$("codeI").textContent=f.i;const r=$("run");r.className="run "+f.run[0];r.textContent=f.run[1];$("cycleNote").textContent=f.n;document.querySelectorAll(".cycle button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===p)))}
+document.querySelectorAll(".cycle button").forEach(b=>b.onclick=()=>showPhase(b.dataset.p));
+showPhase("red");
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const t=b.dataset.copy==="t"?testCode:phases[phase].i;try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){b.textContent="Couldn't copy"}setTimeout(()=>b.textContent="Copy",1500)});
+
+const vars=[
+ {n:"Classic (Chicago)",d:"Inside-out: start with the core domain pieces and build outward.",s:"Few mocks; tests check state and final results.",u:"Business logic, calculations and rules like the shipping ones.",r:"The pieces may not fit together cleanly until you reach the outer layer."},
+ {n:"London (mockist)",d:"Outside-in: start from the visible use case and mock the collaborators that don't exist yet.",s:"Heavy use of mocks; tests check how objects interact.",u:"Systems with many layers and collaborators, such as APIs.",r:"Tests become coupled to the implementation, so a refactor breaks tests that shouldn't break."},
+ {n:"ATDD",d:"Acceptance Test-Driven Development: the team and the business agree on acceptance tests before building each story.",s:"End-to-end tests written in the language of the business.",u:"Aligning product and engineering on what \"done\" means.",r:"End-to-end tests are slower and more expensive to maintain."},
+ {n:"BDD",d:"Behavior-Driven Development: behavior is described as Given / When / Then scenarios.",s:"Scenarios non-technical people can read (Gherkin, Cucumber, or the describe/it style).",u:"Features whose business rules are worth agreeing on with the client.",r:"If it turns into scenario-writing bureaucracy, it loses its focus on design."},
+ {n:"TCR",d:"Test && Commit || Revert: if the tests pass, the change is committed automatically; if they fail, it's thrown away.",s:"Even smaller steps than classic TDD.",u:"Building the habit of minimal changes: katas and practice sessions.",r:"Frustrating on large codebases or with slow tests."},
+ {n:"TDD with AI agents",d:"You write the tests (the contract) and an AI agent writes the implementation until they pass.",s:"Judgment stays with people; writing the code is delegated.",u:"Moving faster on real projects without losing control over quality.",r:"If the agent also writes the tests, it can write tests that confirm its own mistakes."}
+];
+let v=0;
+function renderVar(){
+ $("tabs").innerHTML=vars.map((x,j)=>`<button role="tab" aria-selected="${j===v}" aria-pressed="${j===v}" data-v="${j}">${x.n}</button>`).join("");
+ const x=vars[v];
+ $("varBody").innerHTML=`<div><h3>${x.n}</h3><p style="color:var(--soft)">${x.d}</p></div><dl><div><dt>Style</dt><dd>${x.s}</dd></div><div><dt>Best for</dt><dd>${x.u}</dd></div><div><dt>Risk</dt><dd>${x.r}</dd></div></dl>`;
+ $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{v=+b.dataset.v;renderVar()});
+}
+renderVar();
+}
+</script>
+</body>
+</html>
