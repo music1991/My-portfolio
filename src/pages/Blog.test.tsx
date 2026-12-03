@@ -1,0 +1,69 @@
+// @vitest-environment jsdom
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { LanguageProvider } from '../context/Language'
+import BlogPage from './Blog'
+
+const TITLE_ES = '¿Por qué falló? Es que no usaste TDD'
+
+beforeAll(() => {
+  // Browser APIs jsdom doesn't implement: layout and scrolling are out of scope for these tests.
+  window.matchMedia = vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })
+  Element.prototype.scrollIntoView = vi.fn()
+})
+
+const renderBlog = (url: string) =>
+  render(
+    <MemoryRouter initialEntries={[url]}>
+      <LanguageProvider>
+        <Routes>
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/en/blog" element={<BlogPage />} />
+        </Routes>
+      </LanguageProvider>
+    </MemoryRouter>,
+  )
+
+const tab = (name: string | RegExp) => screen.getByRole('tab', { name })
+
+describe('blog post reader', () => {
+  it('opens the post linked with ?nota=<id>', () => {
+    renderBlog('/blog?nota=tdd')
+    expect(screen.getByRole('heading', { level: 1, name: TITLE_ES })).toBeInTheDocument()
+    expect(tab(TITLE_ES)).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('opens it in English under /en', () => {
+    renderBlog('/en/blog?nota=tdd')
+    expect(screen.getByRole('heading', { level: 1, name: "Why did it fail? You didn't use TDD" })).toBeInTheDocument()
+  })
+
+  it('shows the list of notes when the link points to a post that does not exist', () => {
+    renderBlog('/blog?nota=no-existe')
+    expect(tab('Todas las notas')).toHaveAttribute('aria-selected', 'true')
+    expect(screen.queryByRole('heading', { level: 1, name: TITLE_ES })).not.toBeInTheDocument()
+  })
+
+  it('opens a post from its card in the list', async () => {
+    renderBlog('/blog')
+    await userEvent.click(screen.getAllByRole('button', { name: /Leer artículo/ })[0])
+    expect(screen.getByRole('heading', { level: 1, name: TITLE_ES })).toBeInTheDocument()
+  })
+
+  it('marks the section picked in the index as the current one', async () => {
+    renderBlog('/blog?nota=tdd')
+    const index = screen.getAllByRole('navigation', { name: 'En esta nota' })[0]
+    const [, second] = within(index).getAllByRole('link')
+    await userEvent.click(second)
+    expect(second).toHaveAttribute('aria-current', 'location')
+  })
+
+  it('goes back to the list and removes the post tab when it is closed', async () => {
+    renderBlog('/blog?nota=tdd')
+    await userEvent.click(screen.getByRole('button', { name: 'Cerrar artículo' }))
+    expect(tab('Todas las notas')).toHaveAttribute('aria-selected', 'true')
+    expect(screen.queryByRole('tab', { name: TITLE_ES })).not.toBeInTheDocument()
+  })
+})
