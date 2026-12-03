@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
 import { useLanguage } from "../context/Language";
 import { BLOG_POSTS } from "../entities/lib/blog";
+import { PRIMARY_BUTTON } from "../components/ui/buttonStyles";
 
 /** Home intro to the "Sobre Ingeniería" blog, shown right above the tech stack. */
 export const BlogTeaser: React.FC = () => {
@@ -27,7 +28,7 @@ export const BlogTeaser: React.FC = () => {
             <p className="mt-4 text-foreground/80 leading-relaxed">{t("blog.teaser.text")}</p>
             <Link
               to={localize("/blog")}
-              className="mt-6 inline-flex items-center gap-2 min-h-[44px] px-5 rounded-lg bg-accent text-accent-foreground font-semibold text-sm transition-all duration-300 hover:gap-3 hover:shadow-lg hover:shadow-accent/25"
+              className={`mt-6 ${PRIMARY_BUTTON}`}
             >
               {t("blog.teaser.more")}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
