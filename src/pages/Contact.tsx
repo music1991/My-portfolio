@@ -4,7 +4,8 @@ import {
   Calendar, DollarSign, Briefcase, Building2
 } from "lucide-react";
 import { useLanguage } from "../context/Language";
-import { mailTo, PORTFOLIO_CONTACT_EMAIL } from "../components/Mail";
+import { useMailTo } from "../hooks/useMailTo";
+import { CONTACT_EMAIL } from "../entities/lib/constants";
 
 type FormState = {
   name: string;
@@ -38,6 +39,7 @@ const API_URL = import.meta.env.VITE_CONTACT_API || "/api/contact";
 
 const ContactPage: React.FC = () => {
   const { t } = useLanguage();
+  const mailHref = useMailTo();
   const [form, setForm] = useState<FormState>(initialState);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -111,8 +113,8 @@ const ContactPage: React.FC = () => {
       setSubmitted(true);
       setForm(initialState);
       setFieldErrors({});
-    } catch (err: any) {
-      setError(err?.message || t("contact.form.errors.network"));
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : t("contact.form.errors.network"));
     } finally {
       setLoading(false);
     }
@@ -167,8 +169,8 @@ const ContactPage: React.FC = () => {
               </div>
 
               <div className="mt-8 space-y-2 font-mono text-sm">
-                <a href={mailTo()} className="block text-accent hover:text-accent/80 min-h-[44px] flex items-center">
-                  {PORTFOLIO_CONTACT_EMAIL}
+                <a href={mailHref} className="block text-accent hover:text-accent/80 min-h-[44px] flex items-center">
+                  {CONTACT_EMAIL}
                 </a>
                 <a href="tel:+5493815606434" className="flex items-center gap-2 min-h-[44px] text-muted-foreground hover:text-accent">
                   <Phone className="w-4 h-4" /> {t("contact.left.actions.phone")}

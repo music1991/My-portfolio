@@ -1,7 +1,7 @@
 import { useLanguage } from "../context/Language";
 import { Mail, ArrowUp, Linkedin } from "lucide-react";
 import { motion } from "framer-motion";
-import { mailTo } from "./Mail";
+import { useMailTo } from "../hooks/useMailTo";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/ingeniero-soraire/";
 const WHATSAPP_URL = "https://wa.me/5493815606434";
@@ -16,6 +16,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 export default function Footer() {
   const { t } = useLanguage();
+  const mailHref = useMailTo();
   const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
@@ -28,7 +29,7 @@ export default function Footer() {
       ">
         <div className="order-1 md:order-2 flex items-center gap-2">
           <motion.a
-            href={mailTo()}
+            href={mailHref}
             whileHover={{ y: -3 }}
             whileTap={{ scale: 0.95 }}
             className="flex items-center justify-center h-11 w-11 rounded-full text-accent hover:text-accent/80"

@@ -17,8 +17,11 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-function pick(obj: any, path: string) {
-  return path.split('.').reduce((acc: any, k) => (acc ? acc[k] : undefined), obj);
+function pick(obj: unknown, path: string): unknown {
+  return path.split('.').reduce<unknown>(
+    (acc, k) => (acc && typeof acc === 'object' ? (acc as Record<string, unknown>)[k] : undefined),
+    obj,
+  );
 }
 
 /** The language comes from the URL ("/en/..." → English, otherwise Spanish), so each one is indexable. */
