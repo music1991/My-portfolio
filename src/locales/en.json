@@ -547,8 +547,8 @@
     }
   },
   "blog": {
-    "nav": "An Engineer in the Age of AI",
-    "title": "An Engineer in the Age of AI",
+    "nav": "Journal",
+    "title": "An Engineer's Journal in the Age of AI",
     "titleNote": "(and what I learn building with it)",
     "kicker": "Blog",
     "subtitle": "Notes from day-to-day work: how I build software when AI writes code, which practices still matter and what I learned shipping products to production.",
@@ -559,7 +559,7 @@
     "count": "{count} articles",
     "teaser": {
       "kicker": "New · Blog",
-      "title": "An Engineer in the Age of AI",
+      "title": "An Engineer's Journal in the Age of AI",
       "text": "A space where I write about what doesn't fit in a repository: how I build software when AI writes code, which practices still matter and what I learned breaking (and fixing) things in production.",
       "more": "Read the notes"
     },

@@ -547,8 +547,8 @@
     }
   },
   "blog": {
-    "nav": "Un ingeniero en tiempos de IA",
-    "title": "Un ingeniero en tiempos de IA",
+    "nav": "Diario",
+    "title": "Diario de un ingeniero en tiempos de IA",
     "titleNote": "(y lo que aprendo construyendo con ella)",
     "kicker": "Blog",
     "subtitle": "Notas desde el trabajo diario: cómo construyo software cuando la IA escribe código, qué prácticas siguen importando y qué aprendí llevando productos a producción.",
@@ -559,7 +559,7 @@
     "count": "{count} artículos",
     "teaser": {
       "kicker": "Nuevo · Blog",
-      "title": "Un ingeniero en tiempos de IA",
+      "title": "Diario de un ingeniero en tiempos de IA",
       "text": "Un espacio donde escribo sobre lo que no entra en un repositorio: cómo construyo software cuando la IA escribe código, qué prácticas siguen importando y qué aprendí rompiendo (y arreglando) cosas en producción.",
       "more": "Leer las notas"
     },
