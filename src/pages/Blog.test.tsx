@@ -79,6 +79,11 @@ describe('blog header', () => {
     expect(screen.getByRole('heading', { level: 1, name: /^An Engineer's Journal in the Age of AI/ })).toBeInTheDocument()
   })
 
+  it('does not show the journal hero on the list of notes', () => {
+    renderBlog('/blog')
+    expect(screen.queryByText(/^Notas desde el trabajo diario/)).not.toBeInTheDocument()
+  })
+
   it('is hidden while reading a note, so the article starts at the top', () => {
     renderBlog('/blog?nota=tdd')
     expect(screen.queryByText(/^Notas desde el trabajo diario/)).not.toBeInTheDocument()
