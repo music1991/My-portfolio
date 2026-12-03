@@ -3,7 +3,7 @@ import { getMeta, listPages } from './pages'
 import { renderSitemap } from './sitemap'
 
 describe('sitemap', () => {
-  it('lists each indexable page once per language with its alternates', () => {
+  it("renders a page's loc, lastmod and hreflang alternates", () => {
     const xml = renderSitemap([getMeta('/about', 'en')], '2026-12-03')
 
     expect(xml).toBe(

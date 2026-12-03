@@ -1,6 +1,6 @@
 import type { PageMeta } from './pages'
-import { pageUrlPath } from './pages'
-import { DEFAULT_LANGUAGE, LANGUAGES, OG_LOCALE, SITE_NAME, TAB_TITLE, absoluteUrl } from './site'
+import { alternateUrls, pageUrlPath } from './pages'
+import { LANGUAGES, OG_LOCALE, SITE_NAME, TAB_TITLE, absoluteUrl } from './site'
 
 /** Marks every tag this module owns, so <Seo /> can swap them on navigation. */
 export const SEO_ATTR = 'data-seo'
@@ -26,10 +26,7 @@ export const renderSeoTags = (page: PageMeta): string => {
   if (page.indexable) {
     tags.push(meta('name', 'robots', 'index, follow, max-image-preview:large'))
     tags.push(link('canonical', url))
-    for (const lang of LANGUAGES) {
-      tags.push(link('alternate', absoluteUrl(pageUrlPath({ path: page.path, lang })), lang))
-    }
-    tags.push(link('alternate', absoluteUrl(pageUrlPath({ path: page.path, lang: DEFAULT_LANGUAGE })), 'x-default'))
+    for (const { hreflang, href } of alternateUrls(page.path)) tags.push(link('alternate', href, hreflang))
   } else {
     tags.push(meta('name', 'robots', 'noindex'))
   }

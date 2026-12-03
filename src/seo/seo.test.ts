@@ -1,14 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { getPageMeta } from './pages'
+import { getPageMeta, listPages } from './pages'
 import { renderSeoTags } from './render'
 
 const tagsFor = (pathname: string) => renderSeoTags(getPageMeta(pathname))
 
 describe('page meta by URL', () => {
-  it('serves Spanish at the root and English under /en', () => {
-    expect(getPageMeta('/about')).toMatchObject({ lang: 'es', path: '/about', indexable: true })
-    expect(getPageMeta('/en/about')).toMatchObject({ lang: 'en', path: '/about', indexable: true })
-    expect(getPageMeta('/en')).toMatchObject({ lang: 'en', path: '/', indexable: true })
+  it.each([
+    ['/about', 'es', '/about'],
+    ['/en/about', 'en', '/about'],
+    ['/en', 'en', '/'],
+  ])('resolves %s as the %s page %s (Spanish at the root, English under /en)', (url, lang, path) => {
+    expect(getPageMeta(url)).toMatchObject({ lang, path, indexable: true })
+  })
+
+  it('gives every pre-rendered page its own title and description', () => {
+    const pages = listPages()
+    expect(new Set(pages.map(page => page.title)).size).toBe(pages.length)
+    expect(new Set(pages.map(page => page.description)).size).toBe(pages.length)
   })
 
   it('ignores a trailing slash', () => {
