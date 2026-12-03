@@ -1,5 +1,5 @@
 /**
- * Blog posts ("Un ingeniero en tiempos de IA"). Metadata lives here; the texts (title, excerpt, body)
+ * Blog posts ("Diario de un ingeniero en tiempos de IA"). Metadata lives here; the texts (title, excerpt, body)
  * live in the locales under blog.posts.<id>, so every post exists in both languages.
  *
  * Body format (one block per line):
