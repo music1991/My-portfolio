@@ -15,7 +15,7 @@ app.use(express.json());
 // ===== API de contacto =====
 
 app.get('/api/health', (req, res) => {
-  res.json({ ok: true, hasKey: Boolean(process.env.RESEND_API_KEY) });
+  res.json({ ok: true });
 });
 
 const handleContact = createContactHandler({

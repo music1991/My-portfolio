@@ -2,6 +2,9 @@
 
 const isBlank = value => typeof value !== 'string' || value.trim() === ''
 
+/** Email headers must stay on one line: collapse any line break into a space. */
+const oneLine = value => value.replace(/[\r\n]+/g, ' ').trim()
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const HTML_ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
@@ -43,7 +46,7 @@ function createContactHandler({ sendEmail, from, to, logger = console }) {
         from,
         to,
         replyTo: form.email.trim(),
-        subject: `Portafolio | Nuevo mensaje: ${form.name}`,
+        subject: `Portafolio | Nuevo mensaje: ${oneLine(form.name)}`,
         html: renderEmail(form),
       })
       return { status: 200, body: { ok: true, id } }
