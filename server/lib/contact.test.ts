@@ -25,11 +25,15 @@ describe('contact handler', () => {
     expect(res).toEqual({ status: 400, body: { ok: false, error: 'Campos requeridos' } })
   })
 
+  it('answers 200 with the id of the sent email', async () => {
+    const res = await setup()({ method: 'POST', body: validBody })
+    expect(res).toEqual({ status: 200, body: { ok: true, id: 'email_1' } })
+  })
+
   it('emails the message to the owner, replying to the visitor', async () => {
     const outbox = fakeOutbox()
-    const res = await setup(outbox.sendEmail)({ method: 'POST', body: validBody })
+    await setup(outbox.sendEmail)({ method: 'POST', body: validBody })
 
-    expect(res).toEqual({ status: 200, body: { ok: true, id: 'email_1' } })
     expect(outbox.sent).toHaveLength(1)
     expect(outbox.sent[0]).toMatchObject({
       from: 'web@example.com',
@@ -51,6 +55,14 @@ describe('contact handler', () => {
     expect(html).not.toContain('<img')
     expect(html).toContain('&lt;img src=x onerror=alert(1)&gt;')
     expect(html).toContain('&quot;Acme&quot; &amp; &lt;b&gt;Co&lt;/b&gt;')
+  })
+
+  it('keeps the subject on one line even if the name has line breaks', async () => {
+    const outbox = fakeOutbox()
+    const name = ['Ada', 'Bcc: x@evil.com'].join('\r\n')
+    await setup(outbox.sendEmail)({ method: 'POST', body: { ...validBody, name } })
+
+    expect(outbox.sent[0].subject).toBe('Portafolio | Nuevo mensaje: Ada Bcc: x@evil.com')
   })
 
   it('rejects a malformed email without sending anything', async () => {
