@@ -285,43 +285,30 @@ footer a:hover{text-decoration:underline}
   </div>
 </footer>
 
-<script>
+<script type="module">
+import { STEPS, summarize } from "./tdd-simulator.js";
 {
 // Back links return to the post in the reader's language when they came from it.
 try{const r=new URL(document.referrer);if(r.origin===location.origin&&/\/blog$/.test(r.pathname)){const back=r.pathname+"?nota=tdd";document.getElementById("back").href=back;document.getElementById("back2").href=back}}catch(e){}
 document.getElementById("theme").onclick=()=>{const dark=!document.documentElement.classList.contains("dark");document.documentElement.classList.toggle("dark",dark);try{localStorage.setItem("portfolio-theme",dark?"dark":"light")}catch(e){}};
-const steps=[
- {c:"Free shipping on orders over $50,000",a:["ok",1,"A quick if statement, and it works."],b:["ok",2,"Threshold test first, then the if. Slightly slower."]},
- {c:"Surcharge for parcels over 20 kg",a:["ok",1,"Another if. Still works."],b:["ok",2,"New failing test, code, green."]},
- {c:"SHIP10 coupon (10% off shipping)",a:["bug",1,"The coupon also applies to free shipping and produces a negative cost. Nobody notices."],b:["caught",2,"The free-shipping test turns red in CI. Fixed in minutes."]},
- {c:"30% surcharge for Patagonia",a:["ok",1,"It works, though the function is now 40 lines long."],b:["ok",2,"One test per zone. The function stays small."]},
- {c:"Refactor: move rates into a table",a:["bug",1,"While moving the rates, Patagonia loses its surcharge. It ships to production."],b:["ref",1.5,"Everything is reorganized with the suite green. No behavior changes."]},
- {c:"Round to two decimals",a:["bug",1,"0.1 + 0.2 leaves amounts like 3500.0000001 on invoices."],b:["caught",1.5,"A decimals test fails before the merge."]},
- {c:"Free in-store pickup",a:["ok",1,"Works."],b:["ok",1.5,"Test, code, green."]},
- {c:"Friday: a customer reports the negative coupon",a:["bug",4,"A rushed hotfix fixes the coupon and breaks the weight surcharge."],b:["ok",1.5,"That bug never reached production. A quiet Friday."]},
- {c:"A new developer joins the team",a:["ok",3,"Nobody remembers every rule. She asks around, tests by hand and loses days."],b:["ok",1.5,"She reads the tests: they're the complete list of shipping rules."]},
- {c:"Migration to TypeScript",a:["ok",5,"Nobody wants to touch the function. It's done slowly, with lots of manual testing."],b:["ref",2,"Migrated file by file. The tests confirm nothing changed."]}
-];
-const N=steps.length;
-const tot=k=>steps.reduce((s,x)=>s+x[k][1],0);
-const MAX=Math.max(tot("a"),tot("b"));
+const N=STEPS.length;
+const TOTAL=summarize(STEPS,N-1);
+const MAX=Math.max(TOTAL.withoutTdd.time,TOTAL.withTdd.time);
 const label={ok:"✓",bug:"✕",caught:"!",ref:"↻"};
 const fmt=n=>String(+n.toFixed(1));
 let i=3,timer=null;
 const $=id=>document.getElementById(id);
-const sum=(k,f)=>steps.slice(0,i+1).filter(x=>f(x[k][0])).length;
-const time=k=>steps.slice(0,i+1).reduce((s,x)=>s+x[k][1],0);
-function cells(k){return steps.map((x,j)=>j<=i?`<div class="cell ${x[k][0]}${j===i?" now":""}" title="${x.c}">${label[x[k][0]]}</div>`:`<div class="cell" title="${x.c}"></div>`).join("")}
-function stats(k,col){const t=time(k);const prod=sum(k,s=>s==="bug"),ci=sum(k,s=>s==="caught");return `<div class="stat"><span>Bugs in production</span><b style="color:${prod?"var(--red)":"inherit"}">${prod}</b></div><div class="stat"><span>Caught by tests</span><b>${ci}</b></div><div class="stat"><span>Time spent</span><b>${fmt(t)} units</b></div><div class="meter"><i style="width:${t/MAX*100}%;background:${col}"></i></div>`}
+function cells(k){return STEPS.map((x,j)=>j<=i?`<div class="cell ${x[k][0]}${j===i?" now":""}" title="${x.change}">${label[x[k][0]]}</div>`:`<div class="cell" title="${x.change}"></div>`).join("")}
+function stats(k,col){const {time:t,inProduction:prod,caught:ci}=summarize(STEPS,i)[k];return `<div class="stat"><span>Bugs in production</span><b style="color:${prod?"var(--red)":"inherit"}">${prod}</b></div><div class="stat"><span>Caught by tests</span><b>${ci}</b></div><div class="stat"><span>Time spent</span><b>${fmt(t)} units</b></div><div class="meter"><i style="width:${t/MAX*100}%;background:${col}"></i></div>`}
 function render(){
- const s=steps[i];
+ const s=STEPS[i];
  $("stepn").textContent=`Change ${i+1} of ${N}`;
- $("change").textContent=s.c;
- $("cellsA").innerHTML=cells("a");$("cellsB").innerHTML=cells("b");
- $("statsA").innerHTML=stats("a","var(--red)");$("statsB").innerHTML=stats("b","var(--green)");
- $("noteA").innerHTML="<b>Without TDD:</b> "+s.a[2];
- $("noteB").innerHTML="<b>With TDD:</b> "+s.b[2];
- const ta=time("a"),tb=time("b"),pa=sum("a",x=>x==="bug");
+ $("change").textContent=s.change;
+ $("cellsA").innerHTML=cells("withoutTdd");$("cellsB").innerHTML=cells("withTdd");
+ $("statsA").innerHTML=stats("withoutTdd","var(--red)");$("statsB").innerHTML=stats("withTdd","var(--green)");
+ $("noteA").innerHTML="<b>Without TDD:</b> "+s.withoutTdd[2];
+ $("noteB").innerHTML="<b>With TDD:</b> "+s.withTdd[2];
+ const now=summarize(STEPS,i),ta=now.withoutTdd.time,tb=now.withTdd.time,pa=now.withoutTdd.inProduction;
  const lead=tb>ta?`So far the TDD team is ${fmt(tb-ta)} units behind. That's the up-front investment.`:tb<ta?`The team without TDD has already spent ${fmt(ta-tb)} more units, mostly fixing bugs.`:"Both teams have spent the same amount of time.";
  $("verdict").innerHTML=`<div><b>${pa}</b>${pa===1?"bug":"bugs"} reached customers without TDD, versus 0 with it.</div><div><b>${ta>tb?"Without TDD":"With TDD"}</b>${lead}</div>`;
  $("prev").disabled=i===0;$("next").disabled=i===N-1;
