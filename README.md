@@ -44,7 +44,7 @@ Key decisions:
 ## Testing
 
 Tests are written test-first against public interfaces. Only system boundaries are replaced:
-the email provider (an in-memory outbox) and browser APIs jsdom lacks (`matchMedia`, `scrollIntoView`).
+the email provider (an in-memory outbox) and browser APIs jsdom lacks (`matchMedia`, `scrollIntoView`, `IntersectionObserver`).
 
 | Area | What is covered |
 | --- | --- |

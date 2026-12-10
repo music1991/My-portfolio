@@ -8,7 +8,7 @@
  *   anything else -> paragraph
  */
 
-export type BlogCategory = "architecture" | "ai" | "frontend" | "practice";
+export type BlogCategory = "architecture" | "ai" | "frontend" | "practice" | "security";
 
 export interface BlogPost {
   id: string;
@@ -22,9 +22,16 @@ export interface BlogPost {
   interactive?: string;
 }
 
-export const BLOG_CATEGORIES: BlogCategory[] = ["architecture", "ai", "frontend", "practice"];
+export const BLOG_CATEGORIES: BlogCategory[] = ["architecture", "ai", "frontend", "practice", "security"];
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    id: "entrevista-trampa",
+    date: "2026-12-10",
+    readMinutes: 8,
+    category: "security",
+    tags: ["Security", "AI Agents", "Supply chain", "Job search"],
+  },
   {
     id: "tdd",
     date: "2026-12-03",
