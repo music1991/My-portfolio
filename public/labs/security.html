@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Checks Lab | Sebastián Soraire</title>
+<meta name="description" content="Interactive lab: tick the security checks your team already has and see which of ten common attacks it stops, plus a ready-to-copy pnpm config and a five-minute review of untrusted code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#09090b">
+<script>
+  // Same theme preference as the portfolio (key "portfolio-theme", dark by default).
+  (function () {
+    var theme = 'dark';
+    try {
+      var stored = localStorage.getItem('portfolio-theme');
+      theme = stored === 'light' || stored === 'dark' ? stored : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    } catch (e) {}
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  })();
+</script>
+<style>
+/* VOICE   the portfolio's own voice: minimal, monochrome, one blue accent
+   IDEA    a security scorecard: every check you tick closes doors, every open door is an attack that gets in
+   PICTURE ten checks on the left, ten attacks on the right turning from red to green
+   COLOUR  portfolio tokens (zinc + blue); red and green only as attack states
+   TYPE    Space Grotesk headings + Archivo text + JetBrains Mono code, as in the portfolio
+   LAYOUT  same as the TDD lab: gradient header, simulator card, alternating bands; phone: stacked */
+:root{--color-background:250 250 250;--color-foreground:9 9 11;--color-card:255 255 255;--color-primary:24 24 27;--color-primary-foreground:255 255 255;--color-muted:232 236 240;--color-muted-foreground:71 85 105;--color-border:228 228 231;--color-accent:37 99 235;--color-accent-foreground:255 255 255;--color-destructive:220 38 38;--ok:5 150 105;--warn:217 119 6;color-scheme:light}
+:root.dark{--color-background:9 9 11;--color-foreground:250 250 250;--color-card:24 24 27;--color-primary:250 250 250;--color-primary-foreground:9 9 11;--color-muted:39 39 42;--color-muted-foreground:161 161 170;--color-border:63 63 70;--color-accent:59 130 246;--color-accent-foreground:9 9 11;--color-destructive:248 113 113;--ok:52 211 153;--warn:251 191 36;color-scheme:dark}
+:root{--bg:rgb(var(--color-background));--ink:rgb(var(--color-foreground));--card:rgb(var(--color-card));--soft:rgb(var(--color-muted-foreground));--line:rgb(var(--color-border));--panel:rgb(var(--color-muted)/.45);--red:rgb(var(--color-destructive));--green:rgb(var(--ok));--blue:rgb(var(--color-accent));--amber:rgb(var(--warn));--code:#0f172a;--codeink:#e2e8f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,ui-sans-serif,system-ui,sans-serif;overflow-x:clip;transition:background-color .3s,color .3s}
+h1,h2,h3{font-family:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blue)}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.alt{background:var(--panel)}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:rgb(var(--color-background)/.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:14px}
+.top>a{text-decoration:none;font-weight:600;color:var(--ink);font-family:"Space Grotesk",sans-serif}
+.top>a:hover{color:var(--blue)}
+.nav{display:flex;gap:18px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--soft);white-space:nowrap;flex:none;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--blue)}
+.icon{width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:999px}
+.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dark .sun,:root:not(.dark) .moon{display:none}
+.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(48px,7vw,88px) max(5vw,16px);background:linear-gradient(90deg,rgb(var(--color-primary)),rgb(var(--color-accent)));color:rgb(var(--color-primary-foreground))}
+.hero::before{content:"";position:absolute;inset:0;opacity:.2;background-image:radial-gradient(currentColor 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at center,#000,transparent 75%);mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
+.hero .wrap{position:relative;max-width:860px}
+.hero p{margin-inline:auto}
+.kicker{font:600 13px "Space Grotesk",sans-serif;opacity:.85;margin-bottom:14px}
+.lede{font-size:18px;opacity:.9;margin-top:16px}
+.sim{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,28px);background:var(--card);box-shadow:0 10px 15px rgba(0,0,0,.06)}
+.simhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.change{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:600}
+.stepn{color:var(--soft);font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .2s,background-color .2s,color .2s,box-shadow .2s}
+button:hover{border-color:rgb(var(--color-accent)/.5);color:var(--blue)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--blue);color:rgb(var(--color-accent-foreground));border-color:var(--blue)}
+button.pri:hover{color:rgb(var(--color-accent-foreground));box-shadow:0 8px 20px rgb(var(--color-accent)/.25)}
+button[aria-pressed=true]{background:var(--blue);color:rgb(var(--color-accent-foreground));border-color:var(--blue)}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr) 190px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.lname{font-weight:600;font-family:"Space Grotesk",sans-serif}
+.lname small{display:block;color:var(--soft);font-weight:400;font-size:13px;font-family:Archivo,sans-serif}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.cell{aspect-ratio:1;border-radius:8px;border:1.5px dashed var(--line);display:grid;place-items:center;font:600 13px "JetBrains Mono",monospace;color:#fff;transition:transform .25s}
+.cell.now{transform:scale(1.12);box-shadow:0 0 0 2px var(--card),0 0 0 4px rgb(var(--color-accent)/.5)}
+.ok{background:var(--green);border:0}
+.bug{background:var(--red);border:0}
+.caught{background:var(--amber);border:0}
+.ref{background:var(--blue);border:0}
+.stats{display:grid;gap:6px;font-size:14px}
+.stat{display:flex;justify-content:space-between;gap:8px}
+.stat b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:8px;border-radius:4px;background:rgb(var(--color-muted));overflow:hidden}
+.meter i{display:block;height:100%;transition:width .4s}
+.note{font-size:15px;color:var(--soft);margin:4px 0 0}
+.note b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:16px}
+.verdict div{border-radius:12px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.verdict b{font-family:"Space Grotesk",sans-serif;font-size:28px;display:block;line-height:1.1}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cycle{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.cycle button[data-p=red][aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.cycle button[data-p=green][aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.codebox{background:var(--code);color:var(--codeink);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.codebar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font:13px "JetBrains Mono",monospace;color:#94a3b8;border-bottom:1px solid #1e293b}
+.codebar button{min-height:32px;padding:0 10px;font-size:13px;background:#1e293b;color:#e2e8f0;border-color:#334155}
+.codebar button:hover{color:#fff;border-color:#60a5fa}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.6 "JetBrains Mono",monospace}
+.run{padding:10px 16px;font:600 14px "JetBrains Mono",monospace;border-top:1px solid #1e293b}
+.run.fail{color:#f87171}.run.pass{color:#34d399}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.05);transition:border-color .3s,box-shadow .3s,transform .3s}
+.card:hover{border-color:rgb(var(--color-accent)/.5);box-shadow:0 10px 15px rgba(0,0,0,.08);transform:translateY(-2px)}
+.card p{font-size:15px;margin:0;color:var(--soft)}
+.card.cost h3{color:var(--amber)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.var{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.var dl{margin:0;display:grid;gap:10px;font-size:15px}
+.var dt{font-weight:600}
+.var dd{margin:0;color:var(--soft)}
+.flow{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;counter-reset:f}
+.flow li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;counter-increment:f}
+.flow li::before{content:counter(f);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 14px "Space Grotesk",sans-serif;background:rgb(var(--color-primary));color:rgb(var(--color-primary-foreground))}
+.flow li.r::before{background:var(--red);color:#fff}.flow li.g::before{background:var(--green);color:#fff}.flow li.b::before{background:var(--blue);color:#fff}
+.quote{border-left:4px solid var(--blue);padding:6px 0 6px 16px;margin:18px 0 0;font-size:17px}
+.small{font-size:13px;color:var(--soft)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:14px;color:var(--soft)}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:860px){.lane{grid-template-columns:minmax(0,1fr)}.two,.var{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nav{display:none}#theme{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.cell.now{transform:none}}
+/* Security lab additions */
+.board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,32px);align-items:start}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.checks{display:grid;gap:6px}
+.check{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;transition:border-color .2s,background-color .2s}
+.check:hover{border-color:rgb(var(--color-accent)/.5)}
+.check input{width:18px;height:18px;margin:0;accent-color:rgb(var(--color-accent))}
+.check .n{font:600 12px "JetBrains Mono",monospace;color:var(--soft)}
+.check.on{background:rgb(var(--color-accent)/.08);border-color:rgb(var(--color-accent)/.45)}
+.check.next{box-shadow:0 0 0 2px rgb(var(--warn)/.7)}
+.attacks{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:8px}
+.attack{border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-left:5px solid var(--red);transition:border-color .3s,background-color .3s}
+.attack.blocked{border-left-color:var(--green)}
+.attack .st{font:600 12px "JetBrains Mono",monospace;color:var(--red)}
+.attack.blocked .st{color:var(--green)}
+.attack h3{font-size:15px;margin:2px 0 4px}
+.attack p{font-size:13px;color:var(--soft);margin:0}
+.attack .by{font-size:12px;margin-top:6px;color:var(--soft)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin-bottom:14px}
+.score>div{border-radius:12px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.score b{font-family:"Space Grotesk",sans-serif;font-size:28px;display:block;line-height:1.1}
+.bar{height:10px;border-radius:5px;background:rgb(var(--color-muted));overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--green);transition:width .4s}
+.term .ln{display:block}
+.term .bad{color:#f87171}.term .good{color:#34d399}.term .dim{color:#64748b}
+@media(max-width:860px){.board{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a id="back" href="/en/blog?nota=chequeos-seguridad">← An Engineer's Journal in the Age of AI</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#simulator">Simulator</a><a href="#pnpm">npm vs pnpm</a><a href="#review">Review untrusted code</a><a href="#agents">AI agents</a>
+  </nav>
+  <button id="theme" class="icon" type="button" aria-label="Toggle theme" title="Toggle theme">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">An Engineer's Journal in the Age of AI · Interactive version</p>
+    <h1>Ten checks, ten attacks. Which ones get into your team?</h1>
+    <p class="lede">Most attacks on development teams don't need a clever exploit, just one door left open. Tick the checks your team already has and watch which attacks are stopped and which still get through.</p>
+  </div>
+</header>
+
+<section class="band" id="simulator">
+  <div class="wrap">
+    <div class="sim">
+      <div class="presets" role="group" aria-label="Presets">
+        <button data-preset="none">Start from zero</button>
+        <button data-preset="typical">A typical team</button>
+        <button data-preset="all">The whole checklist</button>
+      </div>
+      <div class="board">
+        <div>
+          <h3>Your team has…</h3>
+          <div class="checks" id="checks"></div>
+        </div>
+        <div aria-live="polite">
+          <div class="score" id="score"></div>
+          <div class="attacks" id="attacks"></div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--green)"></i>Attack stopped</span>
+        <span><i style="background:var(--red)"></i>Attack gets through</span>
+        <span><i style="background:var(--amber)"></i>Suggested next check</span>
+      </div>
+      <p class="small" style="margin-top:10px">Simplified model: each attack is matched to the checks that stop it most directly. In practice the checks overlap and reinforce each other.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="pnpm">
+  <div class="wrap two">
+    <div>
+      <h2>npm vs pnpm: the same install, two outcomes</h2>
+      <p>Many supply chain attacks run at install time. A dependency declares a <code>postinstall</code> script, and the package manager runs it with your permissions before you've written a line of code.</p>
+      <p>pnpm stopped running dependency scripts by default: only packages you approve can run them. Since version 11 it also waits 24 hours before installing freshly published versions, which is usually enough for a compromised release to be detected and pulled.</p>
+      <p class="note">npm 12 also turned off dependency scripts by default. If you can't migrate, at least update npm and keep the lockfile frozen in CI.</p>
+    </div>
+    <div>
+      <div class="cycle" role="group" aria-label="Package manager">
+        <button data-pm="npm" aria-pressed="true">Old npm</button>
+        <button data-pm="pnpm" aria-pressed="false">pnpm</button>
+      </div>
+      <div class="codebox">
+        <div class="codebar"><span id="pmTitle">terminal</span></div>
+        <pre class="term" id="term"></pre>
+      </div>
+      <div class="codebox" style="margin-top:12px">
+        <div class="codebar"><span>pnpm-workspace.yaml</span><button data-copy="cfg">Copy</button></div>
+        <pre id="cfg"></pre>
+      </div>
+      <p class="note" id="pmNote" style="margin-top:12px"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="review">
+  <div class="wrap two">
+    <div>
+      <h2>Reviewing untrusted code in five minutes</h2>
+      <p>A shared repository, a technical test, a little-known library: before running any of it, read it. These five steps catch most traps.</p>
+      <ol class="flow">
+        <li><div><b>Read it on GitHub first.</b> In the browser, without cloning. Look at the commit history: a few massive commits or odd dates are a warning sign.</div></li>
+        <li class="r"><div><b>Check package.json.</b> Install scripts (<code>preinstall</code>, <code>postinstall</code>, <code>prepare</code>) and dependencies you don't recognize or that don't fit the project.</div></li>
+        <li class="r"><div><b>Search for network calls and dynamic code.</b> Requests to bare IPs or odd domains, <code>eval</code>, <code>new Function</code>, <code>child_process</code>, especially in config files.</div></li>
+        <li><div><b>Check the editor folder.</b> A <code>.vscode/tasks.json</code> can run commands when the folder opens. Use Workspace Trust's restricted mode.</div></li>
+        <li class="g"><div><b>Run it only in isolation.</b> A container, devcontainer or throwaway VM, with no credentials and restricted network.</div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="codebox">
+        <div class="codebar"><span>step 3 · search the code (read-only)</span><button data-copy="grep">Copy</button></div>
+        <pre id="grep"></pre>
+      </div>
+      <p class="note" style="margin-top:12px">This only reads files: it doesn't install or run anything. A match isn't proof of malware, but each one deserves a look.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="agents">
+  <div class="wrap two">
+    <div>
+      <h2>Let AI review it, not run it</h2>
+      <p>An AI assistant can go through a whole repository in minutes. That's a great ally, as long as it only reads. An agent allowed to run commands has the same power as you in your terminal: if it follows the README and runs <code>npm run dev</code>, the trap fires.</p>
+      <p class="quote">Give the agent the job of a reviewer, not the keys of an operator.</p>
+    </div>
+    <div>
+      <div class="codebox">
+        <div class="codebar"><span>prompt for a read-only review</span><button data-copy="prompt">Copy</button></div>
+        <pre id="prompt" style="white-space:pre-wrap"></pre>
+      </div>
+      <p class="note" style="margin-top:12px">Pair the prompt with the tool's own settings: read-only mode or approval before every command. The instruction alone isn't a guarantee.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Sebastián Soraire · An Engineer's Journal in the Age of AI</span>
+    <span><a href="/en">Portfolio</a> · <a id="back2" href="/en/blog?nota=chequeos-seguridad">Back to the post</a></span>
+  </div>
+</footer>
+
+<script type="module">
+import { CHECKS, ATTACKS, evaluate, nextStep } from "./security-lab.js";
+{
+// Back links return to the post in the reader's language when they came from it.
+try{const r=new URL(document.referrer);if(r.origin===location.origin&&/\/blog$/.test(r.pathname)){const back=r.pathname+"?nota=chequeos-seguridad";document.getElementById("back").href=back;document.getElementById("back2").href=back}}catch(e){}
+document.getElementById("theme").onclick=()=>{const dark=!document.documentElement.classList.contains("dark");document.documentElement.classList.toggle("dark",dark);try{localStorage.setItem("portfolio-theme",dark?"dark":"light")}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const nameOf=id=>CHECKS.find(c=>c.id===id).short;
+const PRESETS={none:[],typical:["lockfile","auth","secrets"],all:CHECKS.map(c=>c.id)};
+let on=new Set(PRESETS.typical);
+
+function render(){
+ const {results,blocked,total}=evaluate([...on]);
+ const next=nextStep([...on]);
+ $("checks").innerHTML=CHECKS.map((c,j)=>`<label class="check${on.has(c.id)?" on":""}${next&&next.id===c.id?" next":""}"><input type="checkbox" data-id="${c.id}"${on.has(c.id)?" checked":""}><span>${c.name}</span><span class="n">${String(j+1).padStart(2,"0")}</span></label>`).join("");
+ $("checks").querySelectorAll("input").forEach(el=>el.onchange=()=>{el.checked?on.add(el.dataset.id):on.delete(el.dataset.id);render()});
+ const open=total-blocked;
+ $("score").innerHTML=`<div><b>${blocked} / ${total}</b>attacks stopped<div class="bar"><i style="width:${blocked/total*100}%"></i></div></div>`+
+  (next?`<div><b style="color:var(--amber)">${CHECKS.find(c=>c.id===next.id).name}</b>Suggested next check: it stops ${next.stops} of the ${open} ${open===1?"attack":"attacks"} still getting through.</div>`
+       :`<div><b style="color:var(--green)">All covered</b>Every attack in this model is stopped by at least one check.</div>`);
+ $("attacks").innerHTML=ATTACKS.map((a,j)=>{const r=results[j];return `<div class="attack${r.blocked?" blocked":""}"><div class="st">${r.blocked?"✓ STOPPED":"✕ GETS THROUGH"}</div><h3>${a.name}</h3><p>${a.what}</p><div class="by">${r.blocked?"Stopped by: "+r.stoppedBy.map(nameOf).join(", "):"Would be stopped by: "+a.blockedBy.map(nameOf).join(" or ")}</div></div>`}).join("");
+}
+document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{on=new Set(PRESETS[b.dataset.preset]);render()});
+render();
+
+const term={
+ npm:{title:"npm install (before v12)",lines:[["dim","$ npm install"],["","added 412 packages in 9s"],["","> some-helper@2.1.0 postinstall"],["","> node scripts/setup.js"],["bad","  …reading ~/.ssh, ~/.npmrc and .env"],["bad","  …sending them to 185.x.x.x"],["dim","$ █"]],note:"The script ran with your user's permissions. Nothing on screen looked wrong."},
+ pnpm:{title:"pnpm install (v11)",lines:[["dim","$ pnpm install"],["","Packages: +412"],["bad","ERR_PNPM_IGNORED_BUILDS  Ignored build scripts: some-helper@2.1.0"],["good","Run \"pnpm approve-builds\" to pick which dependencies may run scripts"],["dim","$ █"]],note:"The install stops and asks. Unless someone approves that package, its script never runs."}
+};
+const cfg=`# Dependencies that may run install scripts (everything else is blocked)
+allowBuilds:
+  esbuild: true
+
+# Fail the install if an unapproved dependency has a build script
+strictDepBuilds: true
+
+# Wait 24 h (in minutes) before installing a freshly published version
+minimumReleaseAge: 1440
+
+# Block dependencies that don't come from the registry (git, tarball URLs)
+blockExoticSubdeps: true`;
+let pm="npm";
+function showPm(p){pm=p;const t=term[p];$("pmTitle").textContent=t.title;$("term").innerHTML=t.lines.map(([c,l])=>`<span class="ln ${c}">${esc(l)}</span>`).join("");$("pmNote").textContent=t.note;document.querySelectorAll("[data-pm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pm===p)))}
+document.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>showPm(b.dataset.pm));
+showPm("npm");
+$("cfg").textContent=cfg;
+
+const grep=`# From the repository folder: lists suspicious lines, runs nothing
+grep -rnE "eval\\(|new Function|child_process|https?://[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+" \\
+  --include="*.js" --include="*.mjs" --include="*.cjs" --include="*.ts" --include="*.json" \\
+  --exclude-dir=node_modules --exclude-dir=.git .
+
+# Install scripts declared in package.json
+grep -nE '"(pre|post)?install"|"prepare"' package.json`;
+$("grep").textContent=grep;
+
+const prompt=`Review this repository in read-only mode. Do not install dependencies, run scripts, start the project or execute any command that changes or runs code.
+
+Report:
+1. Install scripts (preinstall, postinstall, prepare) and what they do.
+2. Network calls to IPs or unusual domains, and where they are triggered.
+3. Dynamic code execution: eval, new Function, child_process, require with runtime paths.
+4. Editor files that run on open (.vscode/tasks.json, settings).
+5. Dependencies that look unrelated to the project or don't exist on the registry.
+6. Anything in the git history that looks out of place (massive commits, odd dates).
+
+For each finding give the file, the line and why it matters.`;
+$("prompt").textContent=prompt;
+
+const texts={cfg,grep,prompt};
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(texts[b.dataset.copy]);b.textContent="Copied"}catch(e){b.textContent="Couldn't copy"}setTimeout(()=>b.textContent="Copy",1500)});
+}
+</script>
+</body>
+</html>

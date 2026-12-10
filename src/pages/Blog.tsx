@@ -125,7 +125,7 @@ const Tags: React.FC<{ tags: string[] }> = ({ tags }) => (
 );
 
 /** Call to action to the post's interactive companion page. */
-const InteractiveLink: React.FC<{ href: string; compact?: boolean }> = ({ href, compact }) => {
+const InteractiveLink: React.FC<{ postId: string; href: string; compact?: boolean }> = ({ postId, href, compact }) => {
   const { t } = useLanguage();
   if (compact)
     return (
@@ -145,7 +145,7 @@ const InteractiveLink: React.FC<{ href: string; compact?: boolean }> = ({ href, 
         <FlaskConical className="w-5 h-5 text-accent" aria-hidden="true" />
         {t("blog.interactive.title")}
       </p>
-      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{t("blog.interactive.text")}</p>
+      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{t(`blog.posts.${postId}.interactiveText`)}</p>
       <a
         href={href}
         target="_blank"
@@ -205,7 +205,7 @@ const PostCard: React.FC<{ post: BlogPost; featured?: boolean; formatDate: Forma
             {t("blog.readMore")}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
-          {post.interactive && <InteractiveLink href={post.interactive} compact />}
+          {post.interactive && <InteractiveLink postId={post.id} href={post.interactive} compact />}
         </div>
       </div>
     </article>
@@ -306,7 +306,7 @@ const PostReader: React.FC<{ post: BlogPost; formatDate: FormatDate; onBack: () 
           <PostBody blocks={blocks} />
           {post.interactive && (
             <div className="mt-10">
-              <InteractiveLink href={post.interactive} />
+              <InteractiveLink postId={post.id} href={post.interactive} />
             </div>
           )}
           <div className="mt-10 pt-6 border-t border-border">
@@ -326,8 +326,8 @@ const PostReader: React.FC<{ post: BlogPost; formatDate: FormatDate; onBack: () 
             {headings.length > 0 && <PostToc variant="sidebar" headings={headings} active={active} onNavigate={navigate} />}
             {post.interactive && (
               <div className="rounded-xl border border-border bg-card p-4">
-                <p className="text-sm text-muted-foreground leading-relaxed">{t("blog.interactive.text")}</p>
-                <InteractiveLink href={post.interactive} compact />
+                <p className="text-sm text-muted-foreground leading-relaxed">{t(`blog.posts.${post.id}.interactiveText`)}</p>
+                <InteractiveLink postId={post.id} href={post.interactive} compact />
               </div>
             )}
           </div>

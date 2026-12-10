@@ -22,7 +22,7 @@ src/
   seo/                             per-route meta, <head> tags, sitemap: shared by the app and the build
   entities/lib/                    content and pure helpers (projects, stack, journal posts and parser)
   locales/                         es.json / en.json
-public/labs/                       interactive companion pages (e.g. the TDD simulator) and their models
+public/labs/                       interactive companion pages (TDD simulator, security lab) and their models
 server/
   lib/contact.cjs                  contact module: validation, HTML-safe email, error handling
   server.cjs                       Express: static site + /api (production)
@@ -53,6 +53,7 @@ the email provider (an in-memory outbox) and browser APIs jsdom lacks (`matchMed
 | Journal reader | opening a post from `?nota=`, English version, unknown ids, index, closing the tab, switching language |
 | Journal content | every post complete in es/en, same sections in both, interactive page exists; body parser |
 | TDD simulator | running totals per team and the story the page tells over the ten changes |
+| Security lab | which attacks each set of checks stops, the suggested next check, and that the ten checks cover the ten attacks |
 | i18n | Spanish and English have the same keys |
 
 ```bash
