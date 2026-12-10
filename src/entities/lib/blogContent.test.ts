@@ -5,7 +5,7 @@ import en from '../../locales/en.json'
 import es from '../../locales/es.json'
 import { BLOG_POSTS, parseBody } from './blog'
 
-type PostCopy = { title?: string; excerpt?: string; body?: string }
+type PostCopy = { title?: string; excerpt?: string; body?: string; interactiveText?: string }
 const copies = { es: es.blog.posts as Record<string, PostCopy>, en: en.blog.posts as Record<string, PostCopy> }
 const headingCount = (body = '') => parseBody(body).filter(block => block.type === 'heading').length
 
@@ -24,6 +24,11 @@ describe.each(BLOG_POSTS.map(post => [post.id, post] as const))('post "%s"', (id
   it('links to an interactive page that exists in /public', () => {
     if (!post.interactive) return
     expect(existsSync(resolve(__dirname, '../../../public', `.${post.interactive}`))).toBe(true)
+  })
+
+  it('describes its own interactive page in both languages', () => {
+    if (!post.interactive) return
+    expect([copies.es[id]?.interactiveText, copies.en[id]?.interactiveText].every(text => typeof text === 'string' && text.trim() !== '')).toBe(true)
   })
 })
 
