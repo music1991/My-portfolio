@@ -26,11 +26,11 @@ export const BLOG_CATEGORIES: BlogCategory[] = ["architecture", "ai", "frontend"
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    id: "entrevista-trampa",
+    id: "chequeos-seguridad",
     date: "2026-12-10",
-    readMinutes: 8,
+    readMinutes: 6,
     category: "security",
-    tags: ["Security", "AI Agents", "Supply chain", "Job search"],
+    tags: ["Security", "Supply chain", "pnpm", "AI Agents"],
   },
   {
     id: "tdd",

@@ -1,5 +1,5 @@
 /**
- * Cover art for the fake-interview post: a code editor where one hidden line reaches out to a remote server,
+ * Cover art for the security checklist post: a code editor where one hidden line reaches out to a remote server,
  * next to a shield that stops it. Pure SVG, no text (works in both languages), tuned for light and dark themes.
  */
 const RED = "#f43f5e";

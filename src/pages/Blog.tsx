@@ -66,7 +66,7 @@ const POST_PARAM = "nota";
 const postAnchor = (id: string) => `post-${id}`;
 
 /** Custom cover art per post; posts without one get the category icon. */
-const COVERS: Record<string, React.FC<{ className?: string }>> = { tdd: TddCover, "entrevista-trampa": TrapRepoCover };
+const COVERS: Record<string, React.FC<{ className?: string }>> = { tdd: TddCover, "chequeos-seguridad": TrapRepoCover };
 const TABS_ID = "blog-tabs";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
