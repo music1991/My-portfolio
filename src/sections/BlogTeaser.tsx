@@ -27,7 +27,7 @@ export const BlogTeaser: React.FC = () => {
             </h2>
             <p className="mt-4 text-foreground/80 leading-relaxed">{t("blog.teaser.text")}</p>
             <Link
-              to={localize("/blog")}
+              to={localize("/journal")}
               className={`mt-6 ${PRIMARY_BUTTON}`}
             >
               {t("blog.teaser.more")}
@@ -39,7 +39,7 @@ export const BlogTeaser: React.FC = () => {
             {latest.map((post) => (
               <li key={post.id}>
                 <Link
-                  to={`${localize("/blog")}?nota=${post.id}`}
+                  to={`${localize("/journal")}?nota=${post.id}`}
                   className="group flex items-start justify-between gap-3 rounded-xl border border-border bg-background/60 p-4 transition-colors hover:border-accent/60"
                 >
                   <span>
