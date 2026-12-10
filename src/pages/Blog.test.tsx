@@ -13,6 +13,12 @@ beforeAll(() => {
   // Browser APIs jsdom doesn't implement: layout and scrolling are out of scope for these tests.
   window.matchMedia = vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })
   Element.prototype.scrollIntoView = vi.fn()
+  // The list's sidebar index appears once there are two or more sections and tracks them with IntersectionObserver.
+  window.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof IntersectionObserver
 })
 
 const renderBlog = (url: string) =>

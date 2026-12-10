@@ -12,6 +12,7 @@ import {
   FlaskConical,
   LayoutGrid,
   Layers,
+  ShieldAlert,
   Star,
   Users,
   X,
@@ -22,6 +23,7 @@ import AboutSidebar, { type SidebarItem } from "../components/AboutSidebar";
 import { ReadingProgress } from "../components/blog/ReadingProgress";
 import { PostToc } from "../components/blog/PostToc";
 import { TddCover } from "../components/blog/covers/TddCover";
+import { TrapRepoCover } from "../components/blog/covers/TrapRepoCover";
 import { useActiveHeading, type Heading } from "../components/blog/useActiveHeading";
 import { BLOG_CATEGORIES, BLOG_POSTS, parseBody, type BlogCategory, type BlogPost, type BodyBlock } from "../entities/lib/blog";
 
@@ -51,6 +53,12 @@ const CATEGORY_STYLE: Record<BlogCategory, { icon: LucideIcon; cover: string; te
     text: "text-emerald-500",
     pill: "bg-emerald-500/10 text-emerald-500 border-emerald-500/20",
   },
+  security: {
+    icon: ShieldAlert,
+    cover: "from-rose-500/25 via-amber-400/10 to-transparent",
+    text: "text-rose-500",
+    pill: "bg-rose-500/10 text-rose-500 border-rose-500/20",
+  },
 };
 
 /** Query param that opens a post in the reading tab: /blog?nota=tdd */
@@ -58,7 +66,7 @@ const POST_PARAM = "nota";
 const postAnchor = (id: string) => `post-${id}`;
 
 /** Custom cover art per post; posts without one get the category icon. */
-const COVERS: Record<string, React.FC<{ className?: string }>> = { tdd: TddCover };
+const COVERS: Record<string, React.FC<{ className?: string }>> = { tdd: TddCover, "chequeos-seguridad": TrapRepoCover };
 const TABS_ID = "blog-tabs";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
