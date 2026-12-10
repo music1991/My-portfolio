@@ -13,8 +13,7 @@ import {
   LayoutGrid,
   Layers,
   ShieldAlert,
-  Star,
-  Users,
+  TestTubeDiagonal,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -47,8 +46,8 @@ const CATEGORY_STYLE: Record<BlogCategory, { icon: LucideIcon; cover: string; te
     text: "text-sky-500",
     pill: "bg-sky-500/10 text-sky-500 border-sky-500/20",
   },
-  practice: {
-    icon: Users,
+  testing: {
+    icon: TestTubeDiagonal,
     cover: "from-emerald-500/25 via-teal-400/10 to-transparent",
     text: "text-emerald-500",
     pill: "bg-emerald-500/10 text-emerald-500 border-emerald-500/20",
@@ -71,7 +70,7 @@ const TABS_ID = "blog-tabs";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const Cover: React.FC<{ postId: string; category: BlogCategory; label: string; large?: boolean }> = ({ postId, category, label, large }) => {
+const Cover: React.FC<{ postId: string; category: BlogCategory; label: string }> = ({ postId, category, label }) => {
   const style = CATEGORY_STYLE[category];
   const Icon = style.icon;
   const Art = COVERS[postId];
@@ -79,7 +78,7 @@ const Cover: React.FC<{ postId: string; category: BlogCategory; label: string; l
     <div
       role="img"
       aria-label={label}
-      className={`relative overflow-hidden bg-gradient-to-br ${style.cover} ${large ? "h-52 md:h-full min-h-[13rem]" : "h-36"}`}
+      className={`relative overflow-hidden bg-gradient-to-br ${style.cover} h-36`}
     >
       {/* Dot grid */}
       <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(rgb(var(--color-foreground)/0.18)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
@@ -87,7 +86,7 @@ const Cover: React.FC<{ postId: string; category: BlogCategory; label: string; l
         <Art className="absolute inset-0 w-full h-full p-4 text-foreground transition-transform duration-500 group-hover:scale-[1.03]" />
       ) : (
         <Icon
-          className={`absolute -right-4 -bottom-6 ${large ? "w-44 h-44" : "w-28 h-28"} ${style.text} opacity-20 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110`}
+          className={`absolute -right-4 -bottom-6 w-28 h-28 ${style.text} opacity-20 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110`}
           strokeWidth={1.25}
           aria-hidden="true"
         />
@@ -160,9 +159,8 @@ const InteractiveLink: React.FC<{ postId: string; href: string; compact?: boolea
 };
 
 /** Grid card. Every card in a row has the same height; the full article opens in the reading tab. */
-const PostCard: React.FC<{ post: BlogPost; featured?: boolean; formatDate: FormatDate; onOpen: () => void }> = ({
+const PostCard: React.FC<{ post: BlogPost; formatDate: FormatDate; onOpen: () => void }> = ({
   post,
-  featured,
   formatDate,
   onOpen,
 }) => {
@@ -172,23 +170,19 @@ const PostCard: React.FC<{ post: BlogPost; featured?: boolean; formatDate: Forma
   return (
     <article
       id={postAnchor(post.id)}
-      className={`group h-full scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-lg hover:border-accent/50 hover:-translate-y-0.5 ${
-        featured ? "md:grid md:grid-cols-[2fr_3fr]" : "flex flex-col"
-      }`}
+      className="group h-full scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-lg hover:border-accent/50 hover:-translate-y-0.5 flex flex-col"
     >
-      <Cover postId={post.id} category={post.category} label={t(`${base}.title`)} large={featured} />
+      <Cover postId={post.id} category={post.category} label={t(`${base}.title`)} />
 
-      <div className={`flex flex-col flex-1 ${featured ? "p-6 md:p-10" : "p-6"}`}>
+      <div className="flex flex-col flex-1 p-6">
         <PostMeta post={post} formatDate={formatDate} />
 
         <h3
-          className={`mt-3 font-bold text-card-foreground leading-snug transition-colors group-hover:text-accent ${
-            featured ? "text-2xl md:text-3xl" : "text-lg line-clamp-2 min-h-[2.75em]"
-          }`}
+          className="mt-3 font-bold text-card-foreground leading-snug transition-colors group-hover:text-accent text-lg line-clamp-2 min-h-[2.75em]"
         >
           {t(`${base}.title`)}
         </h3>
-        <p className={`mt-3 text-muted-foreground leading-relaxed ${featured ? "md:text-lg" : "text-sm line-clamp-3"}`}>
+        <p className="mt-3 text-muted-foreground leading-relaxed text-sm line-clamp-3">
           {t(`${base}.excerpt`)}
         </p>
 
@@ -445,15 +439,13 @@ const BlogPage: React.FC = () => {
     return (iso: string) => fmt.format(new Date(iso));
   }, [language]);
 
-  const featured = BLOG_POSTS.find((p) => p.featured);
-
   const groups = useMemo(
     () =>
       BLOG_CATEGORIES.map((category) => ({
         category,
-        posts: BLOG_POSTS.filter((p) => p.category === category && p !== featured),
+        posts: BLOG_POSTS.filter((p) => p.category === category),
       })).filter((g) => g.posts.length > 0),
-    [featured]
+    []
   );
 
   const [sidebarOpen, setSidebarOpen] = useState(
@@ -462,20 +454,13 @@ const BlogPage: React.FC = () => {
 
   const sidebarItems = useMemo<SidebarItem[]>(
     () => [
-      ...(featured
-        ? [{
-            id: "featured",
-            label: t("blog.featured"),
-            children: [{ id: postAnchor(featured.id), label: t(`blog.posts.${featured.id}.title`) }],
-          }]
-        : []),
       ...groups.map((g) => ({
         id: `category-${g.category}`,
         label: t(`blog.categories.${g.category}`),
         children: g.posts.map((p) => ({ id: postAnchor(p.id), label: t(`blog.posts.${p.id}.title`) })),
       })),
     ],
-    [t, featured, groups]
+    [t, groups]
   );
 
   const showSidebar = !reading && sidebarItems.length > 1;
@@ -496,16 +481,6 @@ const BlogPage: React.FC = () => {
               <PostReader key={openPost.id} post={openPost} formatDate={formatDate} onBack={showList} />
             ) : (
               <div className="space-y-20">
-                {featured && (
-                  <section id="featured" className="scroll-mt-20">
-                    <div className="flex items-center gap-3 mb-6">
-                      <Star className="w-7 h-7 text-accent" aria-hidden="true" />
-                      <h2 className="text-2xl font-semibold text-foreground">{t("blog.featured")}</h2>
-                    </div>
-                    <PostCard post={featured} featured formatDate={formatDate} onOpen={() => openReader(featured)} />
-                  </section>
-                )}
-
                 {groups.map(({ category, posts }) => {
                   const Icon = CATEGORY_STYLE[category].icon;
                   return (

@@ -8,7 +8,7 @@
  *   anything else -> paragraph
  */
 
-export type BlogCategory = "architecture" | "ai" | "frontend" | "practice" | "security";
+export type BlogCategory = "architecture" | "ai" | "frontend" | "testing" | "security";
 
 export interface BlogPost {
   id: string;
@@ -17,12 +17,11 @@ export interface BlogPost {
   readMinutes: number;
   category: BlogCategory;
   tags: string[];
-  featured?: boolean;
   /** Optional interactive companion page (served from /public). */
   interactive?: string;
 }
 
-export const BLOG_CATEGORIES: BlogCategory[] = ["architecture", "ai", "frontend", "practice", "security"];
+export const BLOG_CATEGORIES: BlogCategory[] = ["architecture", "ai", "frontend", "testing", "security"];
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -37,9 +36,8 @@ export const BLOG_POSTS: BlogPost[] = [
     id: "tdd",
     date: "2026-12-03",
     readMinutes: 6,
-    category: "practice",
+    category: "testing",
     tags: ["TDD", "Testing", "AI Agents"],
-    featured: true,
     interactive: "/labs/tdd.html",
   },
 ];

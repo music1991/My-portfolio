@@ -56,7 +56,8 @@ describe('blog post reader', () => {
 
   it('opens a post from its card in the list', async () => {
     renderBlog('/journal')
-    await userEvent.click(screen.getAllByRole('button', { name: /Leer artículo/ })[0])
+    const card = screen.getByRole('heading', { level: 3, name: TITLE_ES }).closest('article') as HTMLElement
+    await userEvent.click(within(card).getByRole('button', { name: /Leer artículo/ }))
     expect(screen.getByRole('heading', { level: 1, name: TITLE_ES })).toBeInTheDocument()
   })
 
@@ -104,3 +105,11 @@ describe('blog header', () => {
   })
 })
 
+
+describe('list of notes', () => {
+  it('groups every note under its category, with no separate featured section', () => {
+    renderBlog('/journal')
+    const headings = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
+    expect(headings).toEqual(['Testing y calidad', 'Seguridad'])
+  })
+})
