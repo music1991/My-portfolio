@@ -27,8 +27,8 @@ const renderBlog = (url: string) =>
       <LanguageProvider>
         <LanguageSelector />
         <Routes>
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/en/blog" element={<BlogPage />} />
+          <Route path="/journal" element={<BlogPage />} />
+          <Route path="/en/journal" element={<BlogPage />} />
         </Routes>
       </LanguageProvider>
     </MemoryRouter>,
@@ -38,30 +38,30 @@ const tab = (name: string | RegExp) => screen.getByRole('tab', { name })
 
 describe('blog post reader', () => {
   it('opens the post linked with ?nota=<id>', () => {
-    renderBlog('/blog?nota=tdd')
+    renderBlog('/journal?nota=tdd')
     expect(screen.getByRole('heading', { level: 1, name: TITLE_ES })).toBeInTheDocument()
     expect(tab(TITLE_ES)).toHaveAttribute('aria-selected', 'true')
   })
 
   it('opens it in English under /en', () => {
-    renderBlog('/en/blog?nota=tdd')
+    renderBlog('/en/journal?nota=tdd')
     expect(screen.getByRole('heading', { level: 1, name: "Why did it fail? You didn't use TDD" })).toBeInTheDocument()
   })
 
   it('shows the list of notes when the link points to a post that does not exist', () => {
-    renderBlog('/blog?nota=no-existe')
+    renderBlog('/journal?nota=no-existe')
     expect(tab('Todas las notas')).toHaveAttribute('aria-selected', 'true')
     expect(screen.queryByRole('heading', { level: 1, name: TITLE_ES })).not.toBeInTheDocument()
   })
 
   it('opens a post from its card in the list', async () => {
-    renderBlog('/blog')
+    renderBlog('/journal')
     await userEvent.click(screen.getAllByRole('button', { name: /Leer artículo/ })[0])
     expect(screen.getByRole('heading', { level: 1, name: TITLE_ES })).toBeInTheDocument()
   })
 
   it('marks the section picked in the index as the current one', async () => {
-    renderBlog('/blog?nota=tdd')
+    renderBlog('/journal?nota=tdd')
     const index = screen.getAllByRole('navigation', { name: 'En esta nota' })[0]
     const [, second] = within(index).getAllByRole('link')
     await userEvent.click(second)
@@ -69,13 +69,13 @@ describe('blog post reader', () => {
   })
 
   it('keeps the post open when switching language', async () => {
-    renderBlog('/blog?nota=tdd')
+    renderBlog('/journal?nota=tdd')
     await userEvent.click(screen.getByRole('button', { name: 'EN' }))
     expect(screen.getByRole('heading', { level: 1, name: "Why did it fail? You didn't use TDD" })).toBeInTheDocument()
   })
 
   it('goes back to the list and removes the post tab when it is closed', async () => {
-    renderBlog('/blog?nota=tdd')
+    renderBlog('/journal?nota=tdd')
     await userEvent.click(screen.getByRole('button', { name: 'Cerrar artículo' }))
     expect(tab('Todas las notas')).toHaveAttribute('aria-selected', 'true')
     expect(screen.queryByRole('tab', { name: TITLE_ES })).not.toBeInTheDocument()
@@ -84,22 +84,22 @@ describe('blog post reader', () => {
 
 describe('blog header', () => {
   it('titles the list of notes "Diario de un ingeniero en tiempos de IA"', () => {
-    renderBlog('/blog')
+    renderBlog('/journal')
     expect(screen.getByRole('heading', { level: 1, name: /^Diario de un ingeniero en tiempos de IA/ })).toBeInTheDocument()
   })
 
   it("is called An Engineer's Journal in the Age of AI in English", () => {
-    renderBlog('/en/blog')
+    renderBlog('/en/journal')
     expect(screen.getByRole('heading', { level: 1, name: /^An Engineer's Journal in the Age of AI/ })).toBeInTheDocument()
   })
 
   it('does not show the journal hero on the list of notes', () => {
-    renderBlog('/blog')
+    renderBlog('/journal')
     expect(screen.queryByText(/^Notas desde el trabajo diario/)).not.toBeInTheDocument()
   })
 
   it('is hidden while reading a note, so the article starts at the top', () => {
-    renderBlog('/blog?nota=tdd')
+    renderBlog('/journal?nota=tdd')
     expect(screen.queryByText(/^Notas desde el trabajo diario/)).not.toBeInTheDocument()
   })
 })
