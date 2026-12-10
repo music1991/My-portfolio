@@ -550,7 +550,6 @@
     "nav": "Journal",
     "title": "An Engineer's Journal in the Age of AI",
     "subtitle": "Notes from day-to-day work: how I build software when AI writes code, which practices still matter and what I learned shipping products to production.",
-    "featured": "Featured",
     "readTime": "{minutes} min read",
     "readMore": "Read article",
     "readLess": "Close article",
@@ -564,7 +563,7 @@
       "architecture": "Architecture",
       "ai": "Artificial Intelligence",
       "frontend": "Frontend",
-      "practice": "Professional practice",
+      "testing": "Testing & Quality",
       "security": "Security"
     },
     "posts": {

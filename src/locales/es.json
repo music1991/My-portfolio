@@ -550,7 +550,6 @@
     "nav": "Diario",
     "title": "Diario de un ingeniero en tiempos de IA",
     "subtitle": "Notas desde el trabajo diario: cómo construyo software cuando la IA escribe código, qué prácticas siguen importando y qué aprendí llevando productos a producción.",
-    "featured": "Destacado",
     "readTime": "{minutes} min de lectura",
     "readMore": "Leer artículo",
     "readLess": "Cerrar artículo",
@@ -564,7 +563,7 @@
       "architecture": "Arquitectura",
       "ai": "Inteligencia Artificial",
       "frontend": "Frontend",
-      "practice": "Práctica profesional",
+      "testing": "Testing y calidad",
       "security": "Seguridad"
     },
     "posts": {
