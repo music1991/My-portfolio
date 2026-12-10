@@ -31,7 +31,6 @@ export const BLOG_POSTS: BlogPost[] = [
     readMinutes: 6,
     category: "security",
     tags: ["Security", "Supply chain", "pnpm", "AI Agents"],
-    interactive: "/labs/security.html",
   },
   {
     id: "tdd",
