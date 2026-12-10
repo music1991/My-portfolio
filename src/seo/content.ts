@@ -98,7 +98,7 @@ const external = (href: string, label: string) => `<a href="${escape(href)}" rel
 const nav = (lang: Language, d: Dict) =>
   `<nav><a href="${localizePath('/', lang)}">${escape(d.general.home)}</a> · ` +
   `<a href="${localizePath('/about', lang)}">${escape(d.aboutMe.text)}</a> · ` +
-  `<a href="${localizePath('/blog', lang)}">${escape(d.blog.nav)}</a> · ` +
+  `<a href="${localizePath('/journal', lang)}">${escape(d.blog.nav)}</a> · ` +
   `<a href="${localizePath('/contact', lang)}">${escape(d.general.contact)}</a> · ` +
   `<a href="${localizePath('/', lang === 'es' ? 'en' : 'es')}" hreflang="${lang === 'es' ? 'en' : 'es'}">${lang === 'es' ? 'English' : 'Español'}</a></nav>`
 
@@ -176,7 +176,7 @@ const contact = (lang: Language, d: Dict) => [
 const BUILDERS: Record<string, (lang: Language, d: Dict) => string[]> = {
   '/': home,
   '/about': about,
-  '/blog': blog,
+  '/journal': blog,
   '/contact': contact,
 }
 

@@ -61,7 +61,7 @@ const CATEGORY_STYLE: Record<BlogCategory, { icon: LucideIcon; cover: string; te
   },
 };
 
-/** Query param that opens a post in the reading tab: /blog?nota=tdd */
+/** Query param that opens a post in the reading tab: /journal?nota=tdd */
 const POST_PARAM = "nota";
 const postAnchor = (id: string) => `post-${id}`;
 
@@ -420,7 +420,7 @@ const BlogPage: React.FC = () => {
     if (reading) showList();
   };
 
-  // Links like /blog#post-<id>: the SPA navigation doesn't scroll by itself
+  // Links like /journal#post-<id>: the SPA navigation doesn't scroll by itself
   const didScroll = useRef(false);
   useEffect(() => {
     if (!hash || reading || didScroll.current) return;

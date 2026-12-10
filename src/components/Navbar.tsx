@@ -82,7 +82,7 @@ const Navbar: React.FC = () => {
     { id: 3, title: "LinkedIn", url: "https://www.linkedin.com/in/ingeniero-soraire/" },
     { id: 4, title: "GitHub", url: "https://github.com/music1991" },
     { id: 5, title: t('aboutMe.text'), to: '/about' },
-    { id: 7, title: t('blog.nav'), to: '/blog' },
+    { id: 7, title: t('blog.nav'), to: '/journal' },
     { id: 6, title: t("general.contact"), to: "/contact" },
   ];
 
