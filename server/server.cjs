@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
 const { createContactHandler, createResendSender } = require('./lib/contact.cjs');
+const { legacyRedirect } = require('./lib/redirects.cjs');
 
 dotenv.config({ path: path.join(__dirname, '.env') });
 
@@ -57,6 +58,14 @@ app.use((req, res, next) => {
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   next();
+});
+
+// URLs que se mudaron (/blog -> /journal): 301 conservando ?nota=, para no romper links compartidos.
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+  const target = legacyRedirect(req.path, query);
+  return target ? res.redirect(301, target) : next();
 });
 
 // Páginas pre-renderizadas para SEO: /about -> about.html, /en -> en.html, /en/about -> en/about.html

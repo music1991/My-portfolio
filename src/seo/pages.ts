@@ -47,7 +47,7 @@ const STATIC_PAGES: Record<string, Record<Language, PageCopy>> = {
         'Six+ years in IT across fintech, logistics and software factories. Software Engineer at 24 Studio and Pampa Solutions Tech and AI lecturer at UTN.',
     },
   },
-  '/blog': {
+  '/journal': {
     es: {
       title: 'Diario de un ingeniero en tiempos de IA | Sebastián Soraire',
       description:

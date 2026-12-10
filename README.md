@@ -34,7 +34,7 @@ Key decisions:
 
 - **Static SEO without SSR.** At build time every route and language gets its own HTML with title,
   canonical, hreflang and Open Graph tags plus its content as plain HTML. React mounts on top as usual.
-- **Language lives in the URL** (`/blog` is Spanish, `/en/blog` English), so both versions are indexable.
+- **Language lives in the URL** (`/journal` is Spanish, `/en/journal` English), so both versions are indexable.
   Switching language keeps the rest of the URL, including the open post (`?nota=<id>`).
 - **One contact module, two adapters.** `createContactHandler` takes the email sender as a dependency,
   so it is tested without network calls and shared by Express and Vercel.
@@ -48,9 +48,10 @@ the email provider (an in-memory outbox) and browser APIs jsdom lacks (`matchMed
 
 | Area | What is covered |
 | --- | --- |
+| Redirects | `/blog` and `/en/blog` answer 301 to `/journal`, keeping the query string |
 | Contact API | method, required fields and email validation, HTML escaping, single-line subject, provider failures |
 | SEO | language resolution from the URL, canonical/hreflang/robots tags, per-page titles, sitemap |
-| Journal reader | opening a post from `?nota=`, English version, unknown ids, index, closing the tab, switching language |
+| Journal reader | opening a post from `?nota=`, old `/blog` links landing on `/journal`, English version, unknown ids, index, closing the tab, switching language |
 | Journal content | every post complete in es/en, same sections in both, interactive page exists; body parser |
 | TDD simulator | running totals per team and the story the page tells over the ten changes |
 | i18n | Spanish and English have the same keys |

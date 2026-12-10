@@ -9,6 +9,7 @@ import ContactPage from "./pages/Contact";
 import ScrollToTop from "./components/ScrollToTop";
 import AboutPage from "./pages/AboutMe";
 import BlogPage from "./pages/Blog";
+import { LegacyBlogRedirect } from "./components/LegacyBlogRedirect";
 import { Seo } from "./seo/Seo";
 
 function Layout() {
@@ -37,7 +38,8 @@ export default function App() {
                 <Fragment key={prefix || "es"}>
                   <Route path={prefix || "/"} element={<HomePage />} />
                   <Route path={`${prefix}/about`} element={<AboutPage />} />
-                  <Route path={`${prefix}/blog`} element={<BlogPage />} />
+                  <Route path={`${prefix}/journal`} element={<BlogPage />} />
+                  <Route path={`${prefix}/blog`} element={<LegacyBlogRedirect to={`${prefix}/journal`} />} />
                   <Route path={`${prefix}/contact`} element={<ContactPage />} />
                 </Fragment>
               ))}
